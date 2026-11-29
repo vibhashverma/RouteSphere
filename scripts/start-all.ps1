@@ -48,7 +48,11 @@ Launch 'tracking' $py @('-m', 'uvicorn', 'app.main:app', '--port', $env:TRACKING
 Launch 'route'    $py @('-m', 'uvicorn', 'app.main:app', '--port', $env:ROUTE_PORT) "$root\apps\route-service"
 Launch 'api'      'npm.cmd' @('start') "$root\apps\api"
 Launch 'worker'   'npm.cmd' @('start') "$root\apps\worker"
-if (-not $NoWeb) { Launch 'web' 'npm.cmd' @('run', 'dev') "$root\apps\web" }
+if (-not $NoWeb) {
+  # production build when available (what gets deployed); otherwise the dev server
+  $webCmd = if (Test-Path "$root\apps\web\.next\BUILD_ID") { @('run', 'start') } else { @('run', 'dev') }
+  Launch 'web' 'npm.cmd' $webCmd "$root\apps\web"
+}
 $procs | ConvertTo-Json | Set-Content logs\pids.json
 
 Write-Host 'Waiting for health...'
