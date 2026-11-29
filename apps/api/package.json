@@ -14,12 +14,13 @@
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",
+    "dotenv": "^17.0.0",
     "express": "^5.1.0",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
     "pg": "^8.16.0",
-    "zod": "^4.0.0",
-    "dotenv": "^17.0.0"
+    "swagger-ui-dist": "^5.36.0",
+    "zod": "^4.0.0"
   },
   "devDependencies": {
     "@types/bcryptjs": "^3.0.0",

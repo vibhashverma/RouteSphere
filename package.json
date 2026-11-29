@@ -2,11 +2,21 @@
   "name": "routesphere",
   "private": true,
   "version": "0.1.0",
-  "workspaces": ["apps/api", "apps/worker", "apps/web", "simulator"],
+  "workspaces": [
+    "apps/api",
+    "apps/worker",
+    "apps/web",
+    "simulator"
+  ],
   "scripts": {
     "migrate": "npm run migrate -w apps/api",
     "seed": "npm run seed -w apps/api",
     "dev:api": "npm run dev -w apps/api",
     "test:api": "npm test -w apps/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "typescript-eslint": "^8.74.0"
   }
 }

@@ -43,6 +43,5 @@ export default function CustomerTracking() {
 }
 function Photo({ id }: { id: string }) {
   const q = useQuery({ queryKey: ['pod-photo', id], queryFn: async () => { const r = await fetch(`${API_URL}/shipments/${id}/pod/photo`, { headers: { authorization: `Bearer ${session.token}` } }); if (!r.ok) throw new Error('x'); return URL.createObjectURL(await r.blob()); } });
-  // eslint-disable-next-line @next/next/no-img-element
   return q.data ? <img src={q.data} alt="Photo taken at delivery" className="mt-2 max-h-48 rounded border" /> : null;
 }

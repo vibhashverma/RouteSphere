@@ -84,6 +84,5 @@ export default function ShipmentDetail() {
 function PodPhoto({ id }: { id: string }) {
   const q = useQuery({ queryKey: ['pod-photo', id], queryFn: async () => { const r = await fetch(`${API_URL}/shipments/${id}/pod/photo`, { headers: { authorization: `Bearer ${session.token}` } }); if (!r.ok) throw new Error('photo'); return URL.createObjectURL(await r.blob()); } });
   if (!q.data) return null;
-  // eslint-disable-next-line @next/next/no-img-element
   return <img src={q.data} alt="Delivery proof" className="mt-2 max-h-48 rounded border" />;
 }
