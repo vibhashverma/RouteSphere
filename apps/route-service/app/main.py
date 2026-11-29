@@ -4,7 +4,7 @@ import json
 import logging
 import os
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -67,7 +67,7 @@ class OptimizeIn(BaseModel):
 def _aware(d: datetime | None) -> datetime | None:
     if d is None:
         return None
-    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    return d if d.tzinfo else d.replace(tzinfo=UTC)
 
 
 @app.middleware("http")
@@ -97,6 +97,6 @@ def ready():
 
 @app.post("/v1/optimize", dependencies=[Depends(require_key)])
 def optimize_route(body: OptimizeIn):
-    depart = _aware(body.depart_at) or datetime.now(timezone.utc)
+    depart = _aware(body.depart_at) or datetime.now(UTC)
     stops = [Stop(s.id, s.lat, s.lng, s.demand_kg, _aware(s.window_start), _aware(s.window_end), s.service_min) for s in body.stops]
     return optimize((body.depot.lat, body.depot.lng), body.vehicle.capacity_kg, body.vehicle.avg_speed_kph, depart, stops, body.return_to_depot)

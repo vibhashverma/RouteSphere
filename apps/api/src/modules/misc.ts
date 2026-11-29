@@ -8,7 +8,7 @@ import { forbidden, HttpError, notFound, unauthorized } from '../lib/errors.js';
 import { queueStats, retryDead } from '../lib/jobs.js';
 import { UpstreamError } from '../lib/http.js';
 import { body, idParam, pageQuery, query } from '../lib/validate.js';
-import { geocode, mockMapsState, mockNotifyState, providerInfo } from '../integrations/index.js';
+import { geocode, mockMapsState, mockNotifyState, providerInfo, setFlag } from '../integrations/index.js';
 import { tracking } from './tracking.js';
 
 // ---------------- warehouses ----------------
@@ -73,8 +73,8 @@ adminRouter.get('/integrations', (_req, res) => { res.json({ data: providerInfo(
 adminRouter.post('/integrations/fault', async (req, res) => {
   if (config.env === 'production') throw forbidden('Fault injection is disabled in production');
   const b = body(req, z.object({ notifyOutage: z.boolean().optional(), mapsOutage: z.boolean().optional(), notifyFailNext: z.number().int().min(0).max(20).optional() }));
-  if (b.notifyOutage !== undefined) mockNotifyState.outage = b.notifyOutage;
-  if (b.mapsOutage !== undefined) mockMapsState.forceOutage = b.mapsOutage;
+  if (b.notifyOutage !== undefined) { mockNotifyState.outage = b.notifyOutage; await setFlag('notify.outage', b.notifyOutage); }
+  if (b.mapsOutage !== undefined) { mockMapsState.forceOutage = b.mapsOutage; await setFlag('maps.outage', b.mapsOutage); }
   if (b.notifyFailNext !== undefined) mockNotifyState.failNext = b.notifyFailNext;
   res.json({ data: { notifyOutage: mockNotifyState.outage, mapsOutage: mockMapsState.forceOutage, notifyFailNext: mockNotifyState.failNext } });
 });

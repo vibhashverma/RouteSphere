@@ -1,12 +1,11 @@
 import random
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
-
 from conftest import H
 
-BASE = datetime.now(timezone.utc) - timedelta(hours=1)
+BASE = datetime.now(UTC) - timedelta(hours=1)
 
 
 def ev(vehicle, i, minutes, lat=12.97, lng=77.59, **kw):
@@ -99,7 +98,7 @@ def test_null_island_and_nan_rejected(client, vehicle):
 
 def test_future_timestamp_rejected(client, vehicle):
     b = ev(vehicle, 1, 0)
-    b["recorded_at"] = (datetime.now(timezone.utc) + timedelta(hours=2)).isoformat()
+    b["recorded_at"] = (datetime.now(UTC) + timedelta(hours=2)).isoformat()
     r = post(client, b)
     assert r.status_code == 422 and r.json()["detail"]["code"] == "future_timestamp"
 
@@ -134,7 +133,7 @@ def test_no_location_is_404(client, vehicle):
 
 
 def test_eta_basic_and_late_flag(client, vehicle):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     post(client, {**ev(vehicle, 1, 0), "recorded_at": now.isoformat()})
     stop = {"lat": 12.97 + 0.09, "lng": 77.59}   # ~10 km north
     body = {"shipment_id": "11111111-1111-4111-8111-111111111111", "vehicle_id": vehicle, "stops": [stop]}
@@ -156,7 +155,7 @@ def test_eta_without_location_404(client, vehicle):
 
 
 def test_fleet_report(client, vehicle):
-    post(client, {**ev(vehicle, 1, 0), "recorded_at": datetime.now(timezone.utc).isoformat()})
+    post(client, {**ev(vehicle, 1, 0), "recorded_at": datetime.now(UTC).isoformat()})
     r = client.get("/v1/reports/fleet", headers=H).json()
     assert r["vehicles_reporting"] >= 1 and r["live"] >= 1 and r["events_total"] >= 1
 
@@ -170,3 +169,18 @@ def test_benchmark_ingest_throughput(client, vehicle):
     per = (time.perf_counter() - t) / n * 1000
     print(f"ingest: {per:.1f} ms/event ({1000 / per:.0f} events/s, sequential)")
     assert per < 200
+
+
+# ---- INCIDENT 1 regression: swapped lat/lng on a vehicle's FIRST fix (no neighbour for the jump check) ----
+def test_regression_incident1_swapped_first_fix_rejected(client, vehicle, monkeypatch):
+    monkeypatch.setenv("SERVICE_AREA", "6.0,68.0,36.0,98.0")
+    swapped = ev(vehicle, 1, 1, lat=77.59 - 0.001, lng=12.97)   # valid ranges, wrong hemisphere/region
+    r = post(client, swapped)
+    assert r.status_code == 422 and r.json()["detail"]["code"] == "outside_service_area"
+    assert client.get(f"/v1/latest/{vehicle}", headers=H).status_code == 404       # nothing stored, no projection
+    assert post(client, ev(vehicle, 2, 2)).status_code == 200                      # correct data still accepted
+
+
+def test_service_area_disabled_by_default(client, vehicle, monkeypatch):
+    monkeypatch.delenv("SERVICE_AREA", raising=False)
+    assert post(client, ev(vehicle, 1, 1, lat=60.0, lng=10.0)).status_code == 200

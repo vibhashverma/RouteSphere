@@ -1,0 +1,7 @@
+[+  0.0s] === INCIDENT 5: Notification provider outage ===
+[+  0.0s] inject outage (shared DB flag, honoured by the separate worker process): 200
+[+  0.3s] created RS2667296913 during outage
+[+  6.3s] in-app notifications: sent | email: failed(attempts=1)
+[+  6.3s] restore provider: 200
+[+ 12.4s] after recovery email: sent(attempts=2)
+[+ 12.4s] RESULT: PASS (degraded during outage, recovered automatically, no duplicates)

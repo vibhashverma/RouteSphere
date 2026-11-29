@@ -13,8 +13,9 @@ CAPSTONE DESIGN (GPS may arrive late, out of order, or more than once):
 from __future__ import annotations
 
 import math
+import os
 import statistics
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from .db import conn
 from .geo import ROAD_FACTOR, haversine_km
@@ -29,8 +30,18 @@ class Rejected(Exception):
         self.code, self.message, self.status = code, message, status
 
 
+def service_area() -> tuple[float, float, float, float] | None:
+    """Optional operating-region bounding box "min_lat,min_lng,max_lat,max_lng" (env SERVICE_AREA).
+    Added after INCIDENT 1: a lat/lng-swapped FIRST fix has no neighbour for the jump check, so it needs an absolute sanity bound."""
+    raw = os.environ.get("SERVICE_AREA", "").strip()
+    if not raw:
+        return None
+    a, b, c, d = (float(x) for x in raw.split(","))
+    return a, b, c, d
+
+
 def _now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def _implied_kph(a_lat, a_lng, a_t, b_lat, b_lng, b_t):
@@ -47,6 +58,10 @@ def ingest(e: dict) -> dict:
         raise Rejected("future_timestamp", "recorded_at is in the future")
     if e["lat"] == 0 and e["lng"] == 0:
         raise Rejected("null_island", "coordinates (0,0) are not a valid vehicle position")
+
+    area = service_area()
+    if area and not (area[0] <= e["lat"] <= area[2] and area[1] <= e["lng"] <= area[3]):
+        raise Rejected("outside_service_area", "position is outside the configured operating region (check for swapped latitude/longitude)")
 
     with conn() as c:
         cur = c.cursor()

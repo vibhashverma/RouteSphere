@@ -49,6 +49,46 @@ export async function detectDelays(now = new Date()) {
   return delayed;
 }
 
+/**
+ * Tracking-silence detection (added after INCIDENT 2 "delayed tracking"): a vehicle that is carrying live shipments but
+ * has not reported for `silentAfterSec` raises an in-app alert for dispatchers, de-duplicated per vehicle per hour.
+ */
+export async function detectSilentVehicles(now = new Date(), silentAfterSec = 600) {
+  const active = (await pool.query(
+    `SELECT DISTINCT a.vehicle_id, v.plate FROM assignments a JOIN vehicles v ON v.id=a.vehicle_id JOIN shipments s ON s.id=a.shipment_id
+     WHERE a.status='active' AND s.status IN ('dispatched','in_transit','out_for_delivery','arrived_at_stop','delayed')`)).rows;
+  if (!active.length) return 0;
+  let latest: any;
+  try {
+    latest = await httpJson<any>(`${config.trackingUrl}/v1/latest`, { service: 'tracking-service', timeoutMs: 2000, retries: 0, headers: { 'x-internal-key': config.internalKey } });
+  } catch (e) { log.warn('silence sweep: tracking service unreachable', { err: String((e as Error).message) }); return 0; }
+  const dispatchers = (await pool.query(`SELECT id FROM users WHERE role='dispatcher' AND active`)).rows;
+  const hour = Math.floor(now.getTime() / 3_600_000);
+  let raised = 0;
+  for (const v of active) {
+    const fix = latest.items.find((i: any) => i.vehicle_id === v.vehicle_id);
+    if (fix && fix.age_sec <= silentAfterSec) continue;
+    const why = fix ? `last fix ${Math.round(fix.age_sec / 60)} min ago` : 'no GPS fix received';
+    for (const d of dispatchers) {
+      const r = await pool.query(
+        `INSERT INTO notifications(user_id,kind,channel,title,body,status,idempotency_key) VALUES ($1,'tracking.silent','in_app',$2,$3,'sent',$4) ON CONFLICT (idempotency_key) DO NOTHING`,
+        [d.id, 'Vehicle not reporting', `Vehicle ${v.plate} is carrying live shipments but ${why}.`, `tracking.silent:${v.vehicle_id}:${hour}:${d.id}`]);
+      raised += r.rowCount ?? 0;
+    }
+  }
+  return raised;
+}
+
+/** Drain the queue with bounded parallelism (added after INCIDENT 4: a single sequential consumer could not keep up). */
+export async function runBatch(concurrency = 5, queue = 'notify') {
+  let total = 0;
+  for (;;) {
+    const done = (await Promise.all(Array.from({ length: concurrency }, () => runOnce(queue)))).filter(Boolean).length;
+    total += done;
+    if (done === 0) return total;
+  }
+}
+
 export async function runOnce(queue = 'notify') {
   const job = await claim(queue);
   if (!job) return false;
@@ -62,8 +102,9 @@ export async function workerLoop(signal: { stopped: boolean }) {
   while (!signal.stopped) {
     await recoverStuck().catch(() => {});
     let worked = false;
-    while (!signal.stopped && (await runOnce().catch((e) => { log.error('worker error', { err: String(e) }); return false; }))) worked = true;
-    if (Date.now() - lastSweep > 30_000) { lastSweep = Date.now(); const n = await detectDelays().catch((e) => { log.error('sweep error', { err: String(e) }); return 0; }); if (n) log.info('delays detected', { n }); }
+    if ((await runBatch().catch((e) => { log.error('worker error', { err: String(e) }); return 0; })) > 0) worked = true;
+    if (Date.now() - lastSweep > 30_000) { lastSweep = Date.now(); const n = await detectDelays().catch((e) => { log.error('sweep error', { err: String(e) }); return 0; }); if (n) log.info('delays detected', { n });
+      const q = await detectSilentVehicles().catch((e) => { log.error('silence sweep error', { err: String(e) }); return 0; }); if (q) log.info('silent vehicle alerts', { n: q }); }
     if (!worked) await new Promise((r) => setTimeout(r, 1000));
   }
 }

@@ -1,0 +1,2 @@
+first fix with swapped coordinates -> 200 {"status":"accepted","event_id":"swap-1","projection_updated":true,"late":false}
+latest-position projection -> 200 {"lat":77.59,"lng":12.97} (expected near 12.97, 77.59)

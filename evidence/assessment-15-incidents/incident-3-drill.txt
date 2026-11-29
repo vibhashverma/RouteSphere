@@ -1,0 +1,8 @@
+[+  0.0s] === INCIDENT 3: Route calculation failure — route service down, then recovered ===
+[+  1.3s] baseline: 200
+[+  3.0s] route stopped
+[+  3.1s] route service DOWN -> HTTP 503 ROUTE_SERVICE_UNAVAILABLE in 173 ms | message: "Route optimisation is temporarily unavailable. Please retry." | requestId 6811c3fb-c86b-453b-81b7-be444d791dc3
+[+  3.2s] other dispatch functions still work while routing is down (assign attempt answered HTTP 422 LICENSE_EXPIRED, not a 5xx)
+[+  4.1s] route: start issued
+[+  7.3s] after recovery (service ready) -> HTTP 200
+[+  7.3s] RESULT: PASS

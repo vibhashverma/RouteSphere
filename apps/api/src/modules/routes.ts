@@ -25,8 +25,8 @@ async function callOptimizer(payload: object, requestId?: string) {
   try {
     return await httpJson<any>(`${config.routeUrl}/v1/optimize`, {
       service: 'route-service', method: 'POST', body: payload, requestId,
-      headers: { 'x-internal-key': config.internalKey }, timeoutMs: 8000,
-      idempotent: true, // optimisation is a pure function: safe to retry
+      headers: { 'x-internal-key': config.internalKey }, timeoutMs: config.routeTimeoutMs, retries: 1, deadlineMs: config.routeTimeoutMs * 1.5,
+      idempotent: true, // optimisation is a pure function: safe to retry (at most once; total wait capped)
     });
   } catch (e) {
     if (e instanceof UpstreamError && e.status && e.status >= 400 && e.status < 500 && e.status !== 429) {

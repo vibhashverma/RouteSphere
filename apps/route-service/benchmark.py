@@ -1,13 +1,13 @@
 """Benchmark: nearest-neighbour only vs NN + 2-opt on random synthetic stops (fixed seed)."""
 import random
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from app.optimizer import Stop, optimize  # noqa: E402
 
-T0 = datetime(2026, 1, 1, 8, tzinfo=timezone.utc)
+T0 = datetime(2026, 1, 1, 8, tzinfo=UTC)
 print(f"{'n':>5} {'nn_km':>9} {'2opt_km':>9} {'gain%':>7} {'ms(2opt)':>10}")
 for n in (10, 25, 50, 100):
     random.seed(n)

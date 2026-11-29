@@ -1,0 +1,9 @@
+[+  0.0s] === INCIDENT 4: Queue backlog — worker crashed while orders keep arriving ===
+[+  1.3s] worker stopped
+[+  2.8s] baseline backlog: due=0
+[+ 19.0s] 25 shipments created with NO worker -> /metrics: due=25, oldest job waiting 16s  (alertable: routesphere_jobs_oldest_age_seconds)
+[+ 19.0s] customer in-app notifications still delivered during backlog (total 119): core flow unaffected
+[+ 21.4s] worker: start issued
+[+ 29.5s] backlog drained in 8.1s after worker restart (jobs were persisted; none lost)
+[+ 29.5s] dead-lettered jobs: 0
+[+ 29.5s] RESULT: PASS

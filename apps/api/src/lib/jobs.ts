@@ -62,3 +62,11 @@ export async function queueStats() {
   const r = await pool.query(`SELECT queue, status, count(*)::int AS n FROM jobs GROUP BY 1,2`);
   return r.rows as { queue: string; status: string; n: number }[];
 }
+
+/** Backlog health: queued-and-due jobs per queue and how long the oldest has been waiting (added after INCIDENT 4). */
+export async function backlog() {
+  const r = await pool.query(
+    `SELECT queue, count(*)::int AS due, COALESCE(extract(epoch FROM now() - min(run_at)),0)::int AS oldest_age_sec
+     FROM jobs WHERE status='queued' AND run_at <= now() GROUP BY queue`);
+  return r.rows as { queue: string; due: number; oldest_age_sec: number }[];
+}
