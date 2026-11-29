@@ -6,8 +6,9 @@ import { config } from './config.js';
 import { pool } from './db/pool.js';
 import { HttpError } from './lib/errors.js';
 import { log } from './lib/logger.js';
-import { queueStats } from './lib/jobs.js';
+import { backlog, queueStats } from './lib/jobs.js';
 import { authRouter } from './modules/auth.js';
+import { docsRouter } from './modules/docs.js';
 import { dispatchRouter } from './modules/dispatch.js';
 import { fleetRouter } from './modules/fleet.js';
 import { adminRouter, analyticsRouter, mapsRouter, notificationsRouter, warehouseRouter, webhookRouter } from './modules/misc.js';
@@ -15,6 +16,14 @@ import { podRouter } from './modules/pod.js';
 import { routesRouter } from './modules/routes.js';
 import { shipmentsRouter } from './modules/shipments.js';
 import { trackingRouter } from './modules/tracking.js';
+
+/** Single source of truth for what is mounted under /api/v1 (also read by the docs contract test). */
+export const routeMounts: [string, express.Router[]][] = [
+  ['/auth', [authRouter]], ['/shipments', [shipmentsRouter, podRouter]], ['/dispatch', [dispatchRouter]], ['/fleet', [fleetRouter]],
+  ['/routes', [routesRouter]], ['/tracking', [trackingRouter]], ['/warehouses', [warehouseRouter]], ['/notifications', [notificationsRouter]],
+  ['/analytics', [analyticsRouter]], ['/maps', [mapsRouter]], ['/admin', [adminRouter]],
+];
+export { webhookRouter };
 
 const counters = new Map<string, { n: number; ms: number }>();
 
@@ -53,27 +62,20 @@ export function createApp() {
   app.get('/metrics', async (_req, res) => {
     const lines = ['# TYPE routesphere_http_requests_total counter'];
     for (const [k, v] of counters) lines.push(`routesphere_http_requests_total{route="${k}"} ${v.n}`, `routesphere_http_request_ms_sum{route="${k}"} ${v.ms.toFixed(1)}`);
-    try { for (const q of await queueStats()) lines.push(`routesphere_jobs{queue="${q.queue}",status="${q.status}"} ${q.n}`); } catch { /* db down */ }
+    try {
+      for (const q of await queueStats()) lines.push(`routesphere_jobs{queue="${q.queue}",status="${q.status}"} ${q.n}`);
+      for (const b of await backlog()) lines.push(`routesphere_jobs_due{queue="${b.queue}"} ${b.due}`, `routesphere_jobs_oldest_age_seconds{queue="${b.queue}"} ${b.oldest_age_sec}`);
+    } catch { /* db down */ }
     res.type('text/plain').send(lines.join('\n') + '\n');
   });
 
   const v1 = express.Router();
-  v1.use('/auth', authRouter);
-  v1.use('/shipments', shipmentsRouter, podRouter);
-  v1.use('/dispatch', dispatchRouter);
-  v1.use('/fleet', fleetRouter);
-  v1.use('/routes', routesRouter);
-  v1.use('/tracking', trackingRouter);
-  v1.use('/warehouses', warehouseRouter);
-  v1.use('/notifications', notificationsRouter);
-  v1.use('/analytics', analyticsRouter);
-  v1.use('/maps', mapsRouter);
-  v1.use('/admin', adminRouter);
+  for (const [prefix, routers] of routeMounts) v1.use(prefix, ...routers);
+  v1.use(docsRouter);
   app.use('/api/v1', v1);
 
   app.use((req, _res, next) => next(new HttpError(404, 'NOT_FOUND', `No route ${req.method} ${req.path}`)));
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   app.use((err: any, req: Request, res: Response, _next: NextFunction) => {
     const rid = req.requestId;
     if (err instanceof HttpError) {

@@ -1,0 +1,5 @@
+[+  0.0s] === INCIDENT 1: Incorrect GPS position (lat/lng swapped on a first fix) — AFTER FIX ===
+[+  1.0s] swapped first fix -> HTTP 422 {"detail":{"code":"outside_service_area","message":"position is outside the configured operating region (check for swapped latitude/longitude)"}}
+[+  1.0s] projection after rejected fix -> HTTP 404 (404 = nothing stored)
+[+  1.0s] correct fix -> HTTP 200 accepted
+[+  1.0s] RESULT: PASS (fix verified on live stack)

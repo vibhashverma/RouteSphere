@@ -1,0 +1,8 @@
+[+  0.0s] === INCIDENT 2: Delayed tracking — vehicle silently stops reporting ===
+[+  1.3s] assign RS2697519320 to driver4/KA01AB1004: 201
+[+  1.4s] only GPS fix received is 20 minutes old (device went silent) -> HTTP 202
+[+  1.4s] fleet report: live=1 stale=3
+[+  1.4s] ETA confidence for this shipment -> "low" (low = old fix; UI shows it)
+[+  1.4s] waiting for the worker sweep (every 30 s) to raise a dispatcher alert...
+[+ 31.7s] ALERT RAISED: "Vehicle KA01AB1004 is carrying live shipments but last fix 20 min ago."
+[+ 31.7s] RESULT: PASS

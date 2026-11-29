@@ -6,7 +6,23 @@
  */
 import { createHash } from 'node:crypto';
 import { config } from '../config.js';
+import { pool } from '../db/pool.js';
 import { UpstreamError } from '../lib/http.js';
+
+/** Fault flags live in the DB so the API process and the worker process see the same drill state. Cached for 1 s. */
+const flagCache = new Map<string, { at: number; v: any }>();
+export async function getFlag<T = any>(key: string): Promise<T | undefined> {
+  const c = flagCache.get(key);
+  if (c && Date.now() - c.at < 1000) return c.v;
+  let v: any;
+  try { v = (await pool.query('SELECT value FROM system_flags WHERE key=$1', [key])).rows[0]?.value; } catch { v = undefined; }
+  flagCache.set(key, { at: Date.now(), v });
+  return v;
+}
+export async function setFlag(key: string, value: unknown) {
+  await pool.query(`INSERT INTO system_flags(key,value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value=$2, updated_at=now()`, [key, JSON.stringify(value)]);
+  flagCache.delete(key);
+}
 
 // ---- Maps / geocoding -------------------------------------------------------
 export interface GeoResult { lat: number; lng: number; confidence: number; provider: string; mock: true }
@@ -23,7 +39,7 @@ export const mockMaps: MapsProvider = {
   async geocode(address) {
     const now = Date.now();
     if (now - mockMapsState.windowStart > 60_000) { mockMapsState.windowStart = now; mockMapsState.callsInWindow = 0; }
-    if (mockMapsState.forceOutage) throw new UpstreamError('maps', 503, 'maps provider unavailable (simulated)');
+    if (mockMapsState.forceOutage || (await getFlag('maps.outage')) === true) throw new UpstreamError('maps', 503, 'maps provider unavailable (simulated)');
     if (++mockMapsState.callsInWindow > mockMapsState.limitPerMin) throw new UpstreamError('maps', 429, 'maps provider rate limit exceeded (simulated)');
     const key = address.toLowerCase();
     const hit = Object.entries(KNOWN).find(([k]) => key.includes(k));
@@ -54,7 +70,7 @@ export const mockNotifyState = { outage: false, failNext: 0, sent: [] as Mail[] 
 
 export const mockNotify: NotifyProvider = {
   async send(m) {
-    if (mockNotifyState.outage) throw new UpstreamError('notify', 503, 'notification provider outage (simulated)');
+    if (mockNotifyState.outage || (await getFlag('notify.outage')) === true) throw new UpstreamError('notify', 503, 'notification provider outage (simulated)');
     if (mockNotifyState.failNext > 0) { mockNotifyState.failNext--; throw new UpstreamError('notify', 500, 'transient provider failure (simulated)'); }
     // Providers deduplicate on idempotency key: sending the same key twice has no extra effect.
     if (!mockNotifyState.sent.some((s) => s.idempotencyKey === m.idempotencyKey)) mockNotifyState.sent.push(m);

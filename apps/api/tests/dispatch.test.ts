@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { as, assign, http, ids, newShipment, newVehicle, one, readyShipment, setStatus, USERS } from './helpers.js';
+import { as, http, ids, newShipment, newVehicle, one, readyShipment, setStatus, USERS } from './helpers.js';
 import { beforeEach as _be } from 'vitest';
 import { resetFleet as _rf } from './helpers.js';
 _be(_rf);

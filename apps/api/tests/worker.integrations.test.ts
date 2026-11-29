@@ -178,7 +178,7 @@ describe('route planning (route service mocked at the HTTP boundary)', () => {
     let calls = 0;
     mockUpstream(() => { calls++; return { status: 503, body: { detail: 'down' } }; });
     const r = await http().post('/api/v1/routes/plans').set(d).send(await body([a], v));
-    expect(r.status).toBe(503); expect(r.body.error.code).toBe('ROUTE_SERVICE_UNAVAILABLE'); expect(calls).toBe(3);
+    expect(r.status).toBe(503); expect(r.body.error.code).toBe('ROUTE_SERVICE_UNAVAILABLE'); expect(calls).toBe(2); // 1 try + 1 retry (bounded after INCIDENT 3)
     vi.restoreAllMocks();
     mockUpstream(() => ({ status: 422, body: { detail: [{ msg: 'bad' }] } }));
     expect((await http().post('/api/v1/routes/plans').set(d).send(await body([a], v))).status).toBe(422);

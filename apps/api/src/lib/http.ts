@@ -16,6 +16,8 @@ export interface HttpOpts {
   /** Only retry when the call is safe to repeat (GET, or carries an idempotency key). */
   idempotent?: boolean;
   requestId?: string;
+  /** Hard cap on TOTAL time across all attempts (added after INCIDENT 3: timeout x retries multiplied the caller's wait). */
+  deadlineMs?: number;
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -25,9 +27,12 @@ export async function httpJson<T = any>(url: string, o: HttpOpts): Promise<T> {
   const canRetry = o.idempotent ?? method === 'GET';
   const attempts = canRetry ? (o.retries ?? 2) + 1 : 1;
   let last: unknown;
+  const started = Date.now();
   for (let i = 0; i < attempts; i++) {
+    const left = o.deadlineMs === undefined ? Infinity : o.deadlineMs - (Date.now() - started);
+    if (i > 0 && left <= 0) break;
     const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), o.timeoutMs ?? 3000);
+    const t = setTimeout(() => ctl.abort(), Math.max(50, Math.min(o.timeoutMs ?? 3000, left)));
     try {
       const res = await fetch(url, {
         method,

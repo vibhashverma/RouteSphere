@@ -17,6 +17,7 @@ export const config = {
   bcryptCost: isTest ? 4 : 10,
   trackingUrl: process.env.TRACKING_URL ?? 'http://localhost:8001',
   routeUrl: process.env.ROUTE_URL ?? 'http://localhost:8002',
+  routeTimeoutMs: Number(process.env.ROUTE_TIMEOUT_MS ?? 8000),
   internalKey: process.env.INTERNAL_SERVICE_KEY ?? 'dev-internal-key',
   webhookSecret: process.env.WEBHOOK_SECRET ?? 'dev-webhook-secret',
   uploadDir: path.resolve(process.cwd(), process.env.UPLOAD_DIR ?? '../../storage/uploads'),

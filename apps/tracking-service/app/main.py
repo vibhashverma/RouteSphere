@@ -5,7 +5,7 @@ import logging
 import os
 import uuid
 from contextlib import asynccontextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Literal
 from uuid import UUID
 
@@ -52,7 +52,7 @@ class EventIn(BaseModel):
     def _tz(self):
         if self.recorded_at.tzinfo is None:
             raise ValueError("recorded_at must include a timezone")
-        self.recorded_at = self.recorded_at.astimezone(timezone.utc)
+        self.recorded_at = self.recorded_at.astimezone(UTC)
         return self
 
 

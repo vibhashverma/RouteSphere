@@ -1,5 +1,5 @@
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -11,7 +11,7 @@ from app.optimizer import Stop, haversine_km, optimize  # noqa: E402
 
 client = TestClient(app)
 H = {"x-internal-key": "dev-internal-key"}
-T0 = datetime(2026, 1, 1, 8, 0, tzinfo=timezone.utc)
+T0 = datetime(2026, 1, 1, 8, 0, tzinfo=UTC)
 DEPOT = (12.97, 77.59)
 
 
