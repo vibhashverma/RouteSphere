@@ -1,0 +1,24 @@
+# Production-like override: TLS termination (Caddy), DB never published, metrics scraping.
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# STATUS: written, not deployed/verified (no cloud host or domain was available). See docs/deployment/DEPLOYMENT.md.
+services:
+  api:
+    ports: !reset []                 # only Caddy is exposed
+    environment: { NODE_ENV: production }
+  web:
+    ports: !reset []
+    build: { args: { NEXT_PUBLIC_API_URL: "https://${PUBLIC_HOST:?set PUBLIC_HOST}/api" } }
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]      # automatic HTTPS via Let's Encrypt for ${PUBLIC_HOST}
+    environment: { PUBLIC_HOST: "${PUBLIC_HOST}" }
+    volumes: ["./docker/Caddyfile:/etc/caddy/Caddyfile:ro", caddy_data:/data, caddy_config:/config]
+    depends_on: [web, api]
+    networks: [public, internal]
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    restart: unless-stopped
+    volumes: ["./docker/prometheus.yml:/etc/prometheus/prometheus.yml:ro", promdata:/prometheus]
+    networks: [internal]             # not published; view via SSH tunnel
+volumes: { caddy_data: {}, caddy_config: {}, promdata: {} }

@@ -1,0 +1,11 @@
+line-length = 140
+target-version = "py311"
+extend-exclude = [".venv", "node_modules"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["E501", "S101", "S608", "B008"]  # asserts are tests; SQL f-strings only interpolate fixed column names (reviewed)
+
+[lint.per-file-ignores]
+"**/tests/**" = ["S", "B"]
+"**/benchmark.py" = ["S"]

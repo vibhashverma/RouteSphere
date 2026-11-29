@@ -25,7 +25,6 @@ export default function MapView({ markers, lines = [], onSelect, height = 420 }:
       draw(Lf);
     })();
     return () => { dead = true; map.current?.remove(); map.current = null; fitted.current = false; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function draw(Lf: typeof L) {
@@ -41,7 +40,7 @@ export default function MapView({ markers, lines = [], onSelect, height = 420 }:
     if (!fitted.current && markers.length) { map.current.fitBounds(Lf.latLngBounds(markers.map((m) => [m.lat, m.lng] as [number, number])).pad(0.2), { maxZoom: 14 }); fitted.current = true; }
   }
 
-  useEffect(() => { import('leaflet').then((m) => draw(m.default)); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [markers, lines]);
+  useEffect(() => { import('leaflet').then((m) => draw(m.default)); }, [markers, lines]);
 
   return <div ref={el} style={{ height }} role="application" aria-label="Map of vehicles and stops" data-testid="map" />;
 }

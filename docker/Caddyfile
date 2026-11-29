@@ -1,0 +1,22 @@
+# Reverse proxy + automatic HTTPS. Only 80/443 are public.
+{$PUBLIC_HOST} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	# API under /api/* (strip nothing: the API already serves /api/v1)
+	handle /api/* {
+		reverse_proxy api:4000
+	}
+	# health for uptime monitors (no secrets)
+	handle /healthz {
+		reverse_proxy api:4000 { rewrite /health }
+	}
+	# internal metrics are NOT proxied publicly
+	respond /metrics 404
+	handle {
+		reverse_proxy web:3000
+	}
+}

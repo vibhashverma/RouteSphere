@@ -1,0 +1,7 @@
+global: { scrape_interval: 15s }
+scrape_configs:
+  - job_name: routesphere-api
+    static_configs: [{ targets: ["api:4000"] }]      # /metrics: http counters, job depth, oldest job age
+  - job_name: routesphere-tracking
+    static_configs: [{ targets: ["tracking:8001"] }] # /metrics: events accepted/duplicate/rejected/late
+rule_files: ["/etc/prometheus/alerts.yml"]

@@ -1,6 +1,7 @@
 {
-    "worker":  15840,
-    "api":  8500,
-    "tracking":  3268,
-    "route":  3904
+    "api":  7996,
+    "web":  15232,
+    "tracking":  10412,
+    "route":  18628,
+    "worker":  19024
 }

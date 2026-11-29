@@ -1,0 +1,107 @@
+# RouteSphere stack. STATUS: written but NOT executed on the author's machine (Docker is not installed there).
+# The verified way to run the project is the non-Docker path in README.md (scripts/start-all.ps1).
+#   cp .env.example .env   # then set POSTGRES_PASSWORD, JWT_ACCESS_SECRET, INTERNAL_SERVICE_KEY, WEBHOOK_SECRET
+#   docker compose up -d --build            # core stack
+#   docker compose --profile simulator up -d  # + GPS simulator
+#   docker compose --profile redis up -d      # + Redis (optional; jobs default to the Postgres queue)
+name: routesphere
+
+x-env: &common-env
+  NODE_ENV: production
+  DATABASE_URL: postgres://routesphere:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/routesphere
+  JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?set JWT_ACCESS_SECRET}
+  INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:?set INTERNAL_SERVICE_KEY}
+  WEBHOOK_SECRET: ${WEBHOOK_SECRET:?set WEBHOOK_SECRET}
+  TRACKING_URL: http://tracking:8001
+  ROUTE_URL: http://route:8002
+  UPLOAD_DIR: /app/storage/uploads
+  CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+  SERVICE_AREA: ${SERVICE_AREA:-6.0,68.0,36.0,98.0}
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: routesphere, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: routesphere }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [internal]            # NOT published to the host: the database is unreachable from outside
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U routesphere -d routesphere"], interval: 5s, timeout: 3s, retries: 10 }
+    mem_limit: 512m
+    cpus: 1.0
+
+  redis:
+    image: redis:7-alpine
+    profiles: [redis]
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]
+    volumes: [redisdata:/data]
+    networks: [internal]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10 }
+    mem_limit: 192m
+
+  migrate:                           # one-shot: applies SQL migrations then exits
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    command: ["npx", "tsx", "src/db/migrate.ts"]
+    environment: *common-env
+    depends_on: { db: { condition: service_healthy } }
+    networks: [internal]
+    restart: "no"
+
+  api:
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    restart: unless-stopped
+    environment: *common-env
+    ports: ["4000:4000"]
+    volumes: [uploads:/app/storage/uploads]
+    depends_on: { migrate: { condition: service_completed_successfully }, tracking: { condition: service_healthy }, route: { condition: service_healthy } }
+    networks: [internal, public]
+    mem_limit: 384m
+    cpus: 1.0
+    stop_grace_period: 15s
+
+  worker:
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    restart: unless-stopped
+    command: ["npx", "tsx", "src/worker/main.ts"]
+    environment: *common-env
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    networks: [internal]
+    healthcheck: { disable: true }   # liveness is observed via job metrics (routesphere_jobs_oldest_age_seconds)
+    mem_limit: 256m
+    stop_grace_period: 15s
+
+  tracking:
+    build: { context: ., dockerfile: docker/python.Dockerfile, args: { SERVICE: tracking-service, PORT: "8001" } }
+    restart: unless-stopped
+    environment: *common-env
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    networks: [internal]             # internal only; reached through the API, which does authorisation
+    mem_limit: 256m
+    stop_grace_period: 15s
+
+  route:
+    build: { context: ., dockerfile: docker/python.Dockerfile, args: { SERVICE: route-service, PORT: "8002" } }
+    restart: unless-stopped
+    environment: *common-env
+    networks: [internal]
+    mem_limit: 256m
+
+  web:
+    build: { context: ., dockerfile: docker/web.Dockerfile, args: { NEXT_PUBLIC_API_URL: "${NEXT_PUBLIC_API_URL:-http://localhost:4000}" } }
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    depends_on: [api]
+    networks: [public]
+    mem_limit: 256m
+
+  simulator:
+    profiles: [simulator]
+    image: node:22-alpine
+    working_dir: /app/simulator
+    volumes: [".:/app:ro"]
+    command: ["sh", "-c", "npx --yes tsx gps-simulator.ts --api http://api:4000 --speed 4 --auto-status"]
+    depends_on: [api]
+    networks: [internal]
+
+volumes: { pgdata: {}, redisdata: {}, uploads: {} }
+networks: { internal: { internal: false }, public: {} }

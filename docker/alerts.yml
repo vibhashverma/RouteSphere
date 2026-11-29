@@ -1,0 +1,21 @@
+# Alert rules derived from the incident drills (docs/incidents/*.md). Written, not executed (no Prometheus deployed).
+groups:
+  - name: routesphere
+    rules:
+      - alert: JobBacklogOld            # INCIDENT 4
+        expr: routesphere_jobs_oldest_age_seconds{queue="notify"} > 120
+        for: 2m
+        annotations: { summary: "Oldest queued notification job has waited > 2 min (worker down or provider outage)" }
+      - alert: DeadJobs                 # INCIDENT 5
+        expr: routesphere_jobs{status="dead"} > 0
+        for: 1m
+        annotations: { summary: "Dead-lettered jobs need review: POST /api/v1/admin/jobs/{id}/retry" }
+      - alert: GpsRejectedSpike         # INCIDENT 1
+        expr: increase(routesphere_tracking_events_rejected[10m]) > 20
+        annotations: { summary: "Many GPS events rejected (bad device firmware? swapped lat/lng?)" }
+      - alert: GpsNoEvents              # INCIDENT 2
+        expr: increase(routesphere_tracking_events_accepted[15m]) == 0
+        annotations: { summary: "No GPS events accepted for 15 minutes" }
+      - alert: ApiServerErrors
+        expr: sum(rate(routesphere_http_requests_total{route=~".* 5xx"}[5m])) > 0.1
+        annotations: { summary: "API 5xx rate elevated (check x-request-id in logs)" }
