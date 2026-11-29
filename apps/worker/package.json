@@ -1,0 +1,1 @@
+{"name":"@routesphere/worker","version":"0.1.0","private":true,"type":"module","scripts":{"start":"tsx src/worker.ts"},"dependencies":{"tsx":"^4.20.0"}}

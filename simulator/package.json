@@ -1,0 +1,1 @@
+{"name":"@routesphere/simulator","version":"0.1.0","private":true,"type":"module","scripts":{"start":"tsx gps-simulator.ts"},"dependencies":{"tsx":"^4.20.0"}}

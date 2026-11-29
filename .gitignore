@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.next/
+dist/
+coverage/
+.env
+.env.local
+.pgdata/
+.pgdata.log
+storage/
+*.log
+test-results/
+playwright-report/
