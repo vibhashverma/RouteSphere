@@ -1,0 +1,16 @@
+checksum: MATCH  8182D57A8F881114
+users                      live=12     restored=12     ok
+shipments                  live=99     restored=99     ok
+shipment_status_history    live=217    restored=217    ok
+assignments                live=13     restored=13     ok
+gps_events                 live=37     restored=37     ok
+vehicle_latest_location    live=4      restored=4      ok
+proof_of_delivery          live=4      restored=4      ok
+notifications              live=264    restored=264    ok
+audit_logs                 live=408    restored=408    ok
+vehicles                   live=13     restored=13     ok
+drivers                    live=5      restored=5      ok
+constraints: 32 foreign keys, 60 indexes restored
+referential check: 0 orphaned assignments (expected 0)
+capstone invariant on restored data: 0 projections differ from newest event (expected 0)
+RESTORE VERIFIED

@@ -1,0 +1,456 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hp\Desktop\RouteSphere\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\hp\Desktop\RouteSphere\apps\tracking-service
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 26 items
+
+tests/test_tracking.py::test_accept_and_project {"service": "tracking", "requestId": "41865513-012e-4402-9fb4-db0aab201872", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "339f1ee4-7f04-4651-b03a-85bb64c5c2d9", "method": "GET", "path": "/v1/latest/46011444-410c-48bb-a49c-1b361568a897", "status": 200}
+HTTP Request: GET http://testserver/v1/latest/46011444-410c-48bb-a49c-1b361568a897 "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_duplicate_event_is_noop {"service": "tracking", "requestId": "ba0ab3b6-fc09-4924-bf6c-7e79eb2fc89d", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "c43fcaa7-32e1-4a87-9ecf-fd1a556002e9", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "cd65ab2b-f3f8-4cb4-9caf-766757b9f099", "method": "GET", "path": "/v1/history", "status": 200}
+HTTP Request: GET http://testserver/v1/history?vehicle_id=2a6ce27b-143f-4d0c-8af5-b32d8852e777 "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_duplicate_with_different_payload_does_not_overwrite {"service": "tracking", "requestId": "d7f64967-92c3-41f7-b455-2a074317999e", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "70b35e16-cbfe-45fe-b1e0-45cdaa695081", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "e4c48e5b-3572-4f3f-bd1b-8cdedce42583", "method": "GET", "path": "/v1/latest/32e205f3-48f7-41e3-b4d5-ca96e0623574", "status": 200}
+HTTP Request: GET http://testserver/v1/latest/32e205f3-48f7-41e3-b4d5-ca96e0623574 "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_out_of_order_does_not_regress_latest {"service": "tracking", "requestId": "2257c5b7-a652-40b1-b36b-fe6d63900cac", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "3b177aee-a0f6-4514-b62c-9d11494c1245", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "365934e1-d8bb-413a-8963-a0a026df7b74", "method": "GET", "path": "/v1/latest/af6cd07d-d68e-4be0-97b3-cfa51d7372fa", "status": 200}
+HTTP Request: GET http://testserver/v1/latest/af6cd07d-d68e-4be0-97b3-cfa51d7372fa "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "6a2a23e0-8f99-40b0-9448-576c8faebadf", "method": "GET", "path": "/v1/history", "status": 200}
+HTTP Request: GET http://testserver/v1/history?vehicle_id=af6cd07d-d68e-4be0-97b3-cfa51d7372fa "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_history_is_ordered_by_device_time_not_arrival {"service": "tracking", "requestId": "5758ce5b-6bf8-4423-b6a5-127a647e5bd9", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "a1ad2618-3802-4eb2-86f9-b8d24a09e9d4", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "c927e309-0dc9-4390-87cd-565a33b758a8", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "97319735-35c9-4a47-9101-8ff527a97f59", "method": "GET", "path": "/v1/history", "status": 200}
+HTTP Request: GET http://testserver/v1/history?vehicle_id=5ec7eec2-7906-44e4-bd9a-f4dd1561993e "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_shuffled_arrival_converges_to_newest {"service": "tracking", "requestId": "a0ea81df-c8c6-4a54-b8c5-1fb2db910957", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "6e8c1638-0633-41b1-81f9-d1e7e7977bf0", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "72446ff9-78bd-4223-9601-145431ede3a2", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "59c75aa0-89c1-4ef8-aede-08e5c3a2584d", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "01f0f55d-8ee5-48e9-bbfa-fd27ee029b4f", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "dd4264f5-001d-4f8b-8aa4-2590139e3976", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "4ae482a2-73ec-4b9c-bbad-77eaf17abc04", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "839d138c-027a-4899-8b85-59779c3be42c", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "84213988-bd43-46e7-aa8d-f2b651074b65", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "5e476843-b5c4-49f1-b5bf-ca98ebfce8a5", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "3cde05c8-545d-4d7d-9644-4bd800b2df31", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "fdf5799f-7816-46bd-9ba8-5c9909973d1f", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "86f1a947-d063-4a08-9ab3-3ffae30e0421", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "9825c6f8-0cc2-4c66-8900-583e0eaaf98b", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "d26bb06a-9c12-4d03-9b59-d420325a0207", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "559eb6a0-a98f-414a-8fab-ad1de0f4fe17", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "e36906a4-c581-4c39-8be6-bd9f2cf4cd02", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "5568f104-15a1-4404-ab03-e032da5dea32", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "f3955956-ad3d-4999-8bca-380fa24e2dc0", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "8dc97c8f-3795-4e9e-a775-3df27a040b73", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "d1ea93e6-d11c-4fe2-b0be-58a254bbbc9b", "method": "GET", "path": "/v1/latest/0d68fa31-5bda-4968-9d00-5e26d6d9cc8e", "status": 200}
+HTTP Request: GET http://testserver/v1/latest/0d68fa31-5bda-4968-9d00-5e26d6d9cc8e "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_concurrent_duplicates_only_one_stored {"service": "tracking", "requestId": "41644002-cc2d-49f2-a2d0-d206bb70a925", "method": "POST", "path": "/v1/events", "status": 200}
+{"service": "tracking", "requestId": "69cfbf6a-5bf6-4aa9-9e61-ab578649f682", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "45f4db98-f289-4b90-8969-7c232d892147", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "7005a4ed-0398-4f87-8ed2-96ede2a10c4e", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "ffeb1802-bccd-44dd-b631-4b38742c552a", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "bd045ace-703e-4e20-9bcb-293a8054c552", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "bf5d41ec-3b88-4c71-aabf-0f9f6fac40d0", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "69995cf3-4928-4a72-940b-fe78d861ddea", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "16147071-4b19-4470-bb9b-3238ba03724c", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "702cce2c-afd4-4de8-9d87-16f75feaf9c2", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_concurrent_out_of_order_projection_is_max {"service": "tracking", "requestId": "185e3f12-c230-4a58-8292-2403c4d640b7", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "6fbfa351-d14f-4694-9f42-54bdaf2a5758", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "16a4db70-f19a-4bec-9b54-2d4f88d0d51d", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "8df741a4-0db1-4f20-b701-9c640483ea54", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "6ba58a94-b2dc-47ab-9c4b-f1b90a25b1e2", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "7a277464-f716-4311-9770-7b26879e19d7", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "5453f551-4383-4604-bda3-440d78314ec4", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "77f35812-4882-4a9d-8cde-6158e2d8020b", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "4db5a78b-d55e-4af3-90c7-caf8ac867d92", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "29185797-8521-427c-8bdc-aceef996c846", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "c5119751-f29c-494c-866d-2dddd13b4116", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "ea6a127f-efc4-4bfd-83a8-11feb3714226", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "1683bc40-9f08-40c4-8bea-170bae1bdecc", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "c8e6a20b-f2c9-4abd-9439-76c0644bcded", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "da4bcc21-46ff-440c-b1f5-ea2c8277eb5e", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "7c1cff48-82ef-4623-94a1-47a163c1bdb5", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "3f4ab5af-e044-42b0-9758-723c8e8971d4", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "66eaf661-1878-47e9-85e0-a85f34a767cf", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "b94b7f9e-78ba-4732-a542-ecf32ac09476", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "a8f3bd15-ffdb-47f9-90d6-7412323fc657", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "f474284d-5d6a-4050-9732-999037d80b92", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "1540901e-972e-49a6-b6dc-970b4ed1cce5", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "8203ca0d-49e6-4bad-8a9e-8244e7b5c4e4", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "2920a06e-d580-4a62-9b93-ae70f9093334", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "b02c9e53-53c3-4ba3-92ea-338580c84158", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "0c023964-a784-49d5-a3a5-9a985928b099", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "0ab48ac3-ec73-43fd-a7a0-006abb413db7", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "578d253b-552f-4607-b842-39196cea08cf", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "afb150f8-6f4e-4694-96bc-7b03d56214a9", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "d591ee52-b933-49c8-8f27-c3d476391aa7", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "e07e250d-d39a-4d22-a2d6-b6dd30a40462", "method": "GET", "path": "/v1/latest/31225fa1-7299-49f6-b790-89d36e3c6a81", "status": 200}
+HTTP Request: GET http://testserver/v1/latest/31225fa1-7299-49f6-b790-89d36e3c6a81 "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "415cb567-becd-4a53-9a62-a86b63be692c", "method": "GET", "path": "/v1/history", "status": 200}
+HTTP Request: GET http://testserver/v1/history?vehicle_id=31225fa1-7299-49f6-b790-89d36e3c6a81 "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_out_of_range_coordinates_rejected[91-0] {"service": "tracking", "requestId": "175e50fe-f654-4214-a800-653512ee1d63", "method": "POST", "path": "/v1/events", "status": 422}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_tracking.py::test_out_of_range_coordinates_rejected[-91-10] {"service": "tracking", "requestId": "335ee12c-2cb6-4b1d-842e-d2d17426608c", "method": "POST", "path": "/v1/events", "status": 422}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_tracking.py::test_out_of_range_coordinates_rejected[10-181] {"service": "tracking", "requestId": "b29119b0-f44b-4f05-a449-407fd0c56536", "method": "POST", "path": "/v1/events", "status": 422}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_tracking.py::test_out_of_range_coordinates_rejected[10--181] {"service": "tracking", "requestId": "8020ff76-369f-4f85-aaba-52a590b0d9bf", "method": "POST", "path": "/v1/events", "status": 422}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_tracking.py::test_null_island_and_nan_rejected {"service": "tracking", "requestId": "2e94849c-ad94-47a5-826a-c77a3a6fc204", "method": "POST", "path": "/v1/events", "status": 422}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 422 Unprocessable Entity"
+{"service": "tracking", "requestId": "60bc7a64-be70-44c6-8122-318fad812f02", "method": "POST", "path": "/v1/events", "status": 422}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_tracking.py::test_future_timestamp_rejected {"service": "tracking", "requestId": "f0ce3c75-3e66-4f81-ae2b-f53f0be3c985", "method": "POST", "path": "/v1/events", "status": 422}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_tracking.py::test_naive_timestamp_rejected {"service": "tracking", "requestId": "4aed502e-c6b0-4163-a6d1-2b229b64fd86", "method": "POST", "path": "/v1/events", "status": 422}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 422 Unprocessable Entity"
+PASSED
+tests/test_tracking.py::test_teleport_rejected_and_not_stored {"service": "tracking", "requestId": "8518e719-a647-43c8-b6a9-c7c26a772280", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "9f3e4846-c280-4259-9e25-a41263936160", "method": "POST", "path": "/v1/events", "status": 422}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 422 Unprocessable Entity"
+{"service": "tracking", "requestId": "12d5e9d2-ab90-47d0-8531-08598795b20f", "method": "GET", "path": "/v1/history", "status": 200}
+HTTP Request: GET http://testserver/v1/history?vehicle_id=e52c41f6-4656-4302-b96c-fb58e48a3a81 "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "02da7c8c-d83a-41d7-8cd1-b59d23a128e7", "method": "GET", "path": "/v1/latest/e52c41f6-4656-4302-b96c-fb58e48a3a81", "status": 200}
+HTTP Request: GET http://testserver/v1/latest/e52c41f6-4656-4302-b96c-fb58e48a3a81 "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_unknown_vehicle_404 {"service": "tracking", "requestId": "afd51d5b-253b-4996-aaef-bb318429198e", "method": "POST", "path": "/v1/events", "status": 404}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 404 Not Found"
+PASSED
+tests/test_tracking.py::test_requires_internal_key {"service": "tracking", "requestId": "26c1b5ce-3101-4859-8c5a-45341069aadd", "method": "POST", "path": "/v1/events", "status": 401}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 401 Unauthorized"
+{"service": "tracking", "requestId": "26c180f1-e492-4936-8ee7-18526c40c179", "method": "GET", "path": "/v1/latest", "status": 401}
+HTTP Request: GET http://testserver/v1/latest "HTTP/1.1 401 Unauthorized"
+PASSED
+tests/test_tracking.py::test_no_location_is_404 {"service": "tracking", "requestId": "5978ae04-f281-45fe-8537-9b9ab4d3f977", "method": "GET", "path": "/v1/latest/d4773a76-a5c7-41ff-93cc-d6daff2aa311", "status": 404}
+HTTP Request: GET http://testserver/v1/latest/d4773a76-a5c7-41ff-93cc-d6daff2aa311 "HTTP/1.1 404 Not Found"
+PASSED
+tests/test_tracking.py::test_eta_basic_and_late_flag {"service": "tracking", "requestId": "5837a221-b7c7-4d71-b4b2-0bb340637e00", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "81adc242-f876-49d6-8528-0cc2ee6315bf", "method": "POST", "path": "/v1/eta", "status": 200}
+HTTP Request: POST http://testserver/v1/eta "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "d61bd717-f67e-4d38-8800-1e69a06bfb07", "method": "POST", "path": "/v1/eta", "status": 200}
+HTTP Request: POST http://testserver/v1/eta "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_eta_stale_fix_lowers_confidence {"service": "tracking", "requestId": "49bd9ad4-6512-452c-9632-40debdbc255f", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "f1f5bf6f-10ae-42d9-967c-883b4abfb6d7", "method": "POST", "path": "/v1/eta", "status": 200}
+HTTP Request: POST http://testserver/v1/eta "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_eta_without_location_404 {"service": "tracking", "requestId": "ad2f04d0-c9f9-41dc-be33-3f137548fee9", "method": "POST", "path": "/v1/eta", "status": 404}
+HTTP Request: POST http://testserver/v1/eta "HTTP/1.1 404 Not Found"
+PASSED
+tests/test_tracking.py::test_fleet_report {"service": "tracking", "requestId": "d321c805-bd93-4f40-b479-3d05a00456bd", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "b77cebe3-71a8-460b-9c4d-5291c827aaa4", "method": "GET", "path": "/v1/reports/fleet", "status": 200}
+HTTP Request: GET http://testserver/v1/reports/fleet "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_benchmark_ingest_throughput {"service": "tracking", "requestId": "d91c13d3-fdc5-40d9-8ad1-bdce8ef81dad", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "0e40cac7-7ec2-4f89-a38b-0e00a8b3d67b", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "7dad553a-ddc7-4cbb-82c5-ae7192a8aca1", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "f3078d5c-b09a-438d-815b-4d1f4fb9324e", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "b3051408-4ee2-4766-84df-b292c57faea1", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "4785d939-d44f-4134-a7ab-e1a3ecf87134", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "2615ed31-e91a-422a-bfab-ddbc7f6bee3e", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "64ed95f4-f531-4fce-8287-344867d8c37a", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "4413608b-b042-4bd3-9dc2-9f73ac3f5cdd", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "a876a99a-cf23-42cc-8aa8-a4e28e709a72", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "192c722b-1190-4128-ad48-8771226eb8d4", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "3e40be98-4865-4e71-9ef3-6e6a1a3ea2d6", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "8f70e7f2-374a-4661-94be-e4382aca180d", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "5696a305-56b3-4641-ae69-25ccc3d54658", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "68335f5b-a5c9-4f73-bfc3-62d2051f0e53", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "f4886a56-785f-4d8c-a29a-3299aa4f7d03", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "4e7f02b5-c022-4116-93ca-1a9a8b2ab28a", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "b0bc1d9b-2cf2-40f1-b939-28dc76985eb4", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "90098d6b-fcc8-48a5-a834-8a584603f095", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "405d6e0a-bd7d-4ab8-b24b-32a597e515ba", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "97b61fc5-041f-4942-b719-e3740c7e11f7", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "41e79c2f-187e-4c4e-86b5-c249cee90381", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "22b6ba5f-8a35-4b12-849c-c4daae76eec4", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "9f01358a-bdf2-4783-982a-a0392013e523", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "37a672e4-d188-4539-b445-68b356557e49", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "3e762272-b6ac-4af4-a65d-46e3065a01e7", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "28081fee-ce26-4099-98dc-f1ee75650510", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "ffd1689e-0d78-485e-9dac-c9b6bb61705f", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "cfa2a995-409f-4d09-aa76-734f1974c70f", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "3c599db3-f04f-4a3c-a896-19b93a4d4528", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "85934933-a2f6-464f-a737-8954712d735e", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "b067cb9f-f93c-46b8-9f44-81558524eda1", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "aa00b0fb-4239-4b8a-ab54-318e896e2080", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "05448d69-ed37-4d7b-ae27-e5a4aefed2fa", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "ad9a3872-2a80-4fb0-82c3-d08bc9377d33", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "0a3e080f-64f0-4242-8560-9f44fe40d8a4", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "00f70eb1-91ef-4adb-9369-0f36f714658b", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "98b396c0-59e6-49e3-96ac-29bc4f9db86c", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "529267f9-9c6d-490b-8075-3b7a1b52e67b", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "0bd9b838-49e7-41ca-8948-8b8f763433dc", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "b3f16c22-fcf8-421e-944d-1b677e54ef94", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "032fc4c4-29c9-4804-823e-3c165dd0602b", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "73884c41-1e7c-43d3-8647-ba8167daa811", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "eaf2201e-c8c3-43cc-b07c-96c5a70463ad", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "c815a2ee-e35f-4b2f-b203-4992d9004517", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "e667880e-b3b0-45c1-81d7-741c07716068", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "37ac15cd-72ac-4e66-9c8a-85bc1c95655c", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "08d78884-4ac1-4884-b579-33a68855f2b6", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "d5ad9c75-34d1-413f-9fc0-2175d86aed02", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "235789a3-7c24-48cf-9aa4-c8b6ae3db33a", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "95322fb9-0604-485e-bff4-14ce0a17201d", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "6366862b-6462-41fc-a13c-1031f4fb3bfb", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "8f63c2fc-69ed-475e-8200-4b8b9e7a54f2", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "fb7a5aff-6376-4e42-ab59-3d8bcad87a1f", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "b385ee99-0b35-48ae-8915-3f0f057eda01", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "c442328a-fa0e-426a-8f8a-f83123dc25d6", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "418d9c61-8bc1-4ddc-bd28-320212aa8656", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "1ad87f80-b7cd-41b8-9e1d-69475a16889e", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "964ed6ff-8ca1-415c-a674-5c0ab2668178", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "c88635f8-6482-41d1-8970-38638f660f0b", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "d6fbae63-6c01-4211-a8bd-cf2c066bfcfd", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "7e4d5c8b-5c0c-4fd4-9958-5bee3c874770", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "2647086f-9c55-41a2-b537-046766a95a2e", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "e64cbf4f-ced0-4d1e-b0ef-832f2512815d", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "f6ead875-f64f-4aba-9fcc-5c6e784e7704", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "f240e4de-7bb2-4af0-aa57-068b0d184e49", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "ae1f3774-b2a7-43fd-abae-92373bf5cd5c", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "4fd1d804-f966-4227-a1cc-0ac6b4451268", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "92cceb36-34a3-4966-bfd6-61dba78b0855", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "0b1cf220-4151-438d-8925-c6935bfc8892", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "6696a9cb-3d66-41e3-aaad-7b0470f3e8cc", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "75f9101b-9a59-412e-b7f7-1af4dd7c6529", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "a84a1b90-6c4a-4a9a-8c74-e879f797de34", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "ef05837d-63a2-4aaf-bc98-dbca3e4ba630", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "07e18177-a128-425b-a546-67afaef5627c", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "7319d6be-b8db-4b98-b683-4578a43c155c", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "8095fa47-c9b2-415a-833b-67a71b555d1e", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "92c4710b-443d-40bc-ac36-5b1bfdadf98a", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "b983bbec-60db-44a7-9662-27f72a932740", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "2c3283f8-cd53-4a73-86e9-81acd5d1001f", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "82117c2c-d585-42b8-99ad-f8815bf42914", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "64d7a7b1-ca2b-45f9-8924-ae3869af050c", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "484b6c17-a6b5-4e5b-ae63-06c750012c89", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "b2e3a94d-c22b-4fa9-9c27-85a4ccd27d10", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "d03f7edc-23c2-4d49-b382-c904c085f42c", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "29873063-409d-4917-b357-b99b7b7b8c64", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "5ce3eeec-7332-4753-a244-e016df5ba410", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "8b940a67-1e11-49ae-8c7b-8fed758d21c2", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "9d2d4ea2-ef0a-4489-986b-a3034e9f9dac", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "e320ca81-9240-445e-a472-daa15a3e484f", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "fd2a9489-efef-45a9-977f-5ed7bc456e9a", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "899580a5-bde1-42ea-b856-79646b24ab7e", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "4ea13dd8-8a2e-47e8-b9f7-b1ba475fd654", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "35e4cc3b-d080-4a11-8c10-5b1aa8c69b44", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "8b1beeca-6f39-43c7-a00e-030d15f59897", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "058790c0-b6be-46f0-8121-ab64292d999d", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "d1408b49-3a20-4f2d-b343-6d5e78c80eb5", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "d47dd392-85d0-4ec9-b35e-6041cfd99106", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "79342195-4a6a-4f78-9a85-d6ee7d7118ef", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+{"service": "tracking", "requestId": "88867249-ab61-4aca-b0d4-b050aa5b0fa2", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+ingest: 15.8 ms/event (63 events/s, sequential)
+PASSED
+tests/test_tracking.py::test_regression_incident1_swapped_first_fix_rejected {"service": "tracking", "requestId": "9210cb09-b535-4537-a932-ea8f11d788ff", "method": "POST", "path": "/v1/events", "status": 422}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 422 Unprocessable Entity"
+{"service": "tracking", "requestId": "dccd4847-f5fe-4752-9bce-f2bb814469c1", "method": "GET", "path": "/v1/latest/c6704c57-05ce-4162-b96f-306c42b35652", "status": 404}
+HTTP Request: GET http://testserver/v1/latest/c6704c57-05ce-4162-b96f-306c42b35652 "HTTP/1.1 404 Not Found"
+{"service": "tracking", "requestId": "91baf184-cbda-4637-9f12-152d88a075e6", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+PASSED
+tests/test_tracking.py::test_service_area_disabled_by_default {"service": "tracking", "requestId": "e1da933b-b9b7-4724-a807-ff800654efe6", "method": "POST", "path": "/v1/events", "status": 200}
+HTTP Request: POST http://testserver/v1/events "HTTP/1.1 200 OK"
+PASSED
+
+============================== warnings summary ===============================
+..\..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\hp\Desktop\RouteSphere\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 26 passed, 1 warning in 4.38s ========================

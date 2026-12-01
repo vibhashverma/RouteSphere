@@ -13,3 +13,4 @@ storage/
 *.log
 test-results/
 playwright-report/
+backups/

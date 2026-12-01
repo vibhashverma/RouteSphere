@@ -1,0 +1,278 @@
+erDiagram
+  users ||--o{ refresh_tokens : "user_id"
+  warehouses ||--o{ users : "warehouse_id"
+  warehouses ||--o{ vehicles : "warehouse_id"
+  vehicles ||--o{ vehicle_maintenance : "vehicle_id"
+  users ||--o{ drivers : "user_id"
+  vehicles ||--o{ drivers : "vehicle_id"
+  users ||--o{ shipments : "customer_id"
+  warehouses ||--o{ shipments : "origin_warehouse_id"
+  users ||--o{ shipments : "created_by"
+  shipments ||--o{ shipment_items : "shipment_id"
+  shipments ||--o{ shipment_stops : "shipment_id"
+  shipments ||--o{ shipment_status_history : "shipment_id"
+  users ||--o{ shipment_status_history : "actor_id"
+  vehicles ||--o{ route_plans : "vehicle_id"
+  drivers ||--o{ route_plans : "driver_id"
+  warehouses ||--o{ route_plans : "warehouse_id"
+  users ||--o{ route_plans : "created_by"
+  route_plans ||--o{ route_stops : "route_plan_id"
+  shipments ||--o{ route_stops : "shipment_id"
+  shipments ||--o{ assignments : "shipment_id"
+  drivers ||--o{ assignments : "driver_id"
+  vehicles ||--o{ assignments : "vehicle_id"
+  route_plans ||--o{ assignments : "route_plan_id"
+  users ||--o{ assignments : "assigned_by"
+  vehicles ||--o{ gps_events : "vehicle_id"
+  vehicles ||--o{ vehicle_latest_location : "vehicle_id"
+  gps_events ||--o{ vehicle_latest_location : "gps_event_pk"
+  shipments ||--o{ proof_of_delivery : "shipment_id"
+  users ||--o{ proof_of_delivery : "created_by"
+  users ||--o{ notifications : "user_id"
+  shipments ||--o{ notifications : "shipment_id"
+  shipments ||--o{ shipping_labels : "shipment_id"
+  assignments {
+    uuid id PK
+    uuid shipment_id FK
+    uuid driver_id FK
+    uuid vehicle_id FK
+    uuid route_plan_id FK
+    text status
+    uuid assigned_by FK
+    timestamp created_at
+  }
+  audit_logs {
+    bigint id PK
+    uuid actor_id
+    text action
+    text entity
+    text entity_id
+    jsonb detail
+    text request_id
+    timestamp created_at
+  }
+  drivers {
+    uuid id PK
+    uuid user_id FK
+    text license_no
+    date license_expiry
+    text status
+    uuid vehicle_id FK
+    timestamp created_at
+  }
+  eta_records {
+    bigint id PK
+    uuid shipment_id
+    uuid vehicle_id
+    timestamp eta
+    double remaining_km
+    text confidence
+    text basis
+    timestamp computed_at
+  }
+  gps_events {
+    bigint id PK
+    uuid vehicle_id FK
+    text event_id
+    uuid driver_id
+    uuid shipment_id
+    double lat
+    double lng
+    double speed_kph
+    timestamp recorded_at
+    timestamp received_at
+    text source
+  }
+  idempotency_keys {
+    text key PK
+    uuid user_id PK
+    text request_hash
+    integer status_code
+    jsonb response
+    timestamp created_at
+  }
+  jobs {
+    bigint id PK
+    text queue
+    jsonb payload
+    text status
+    integer attempts
+    integer max_attempts
+    timestamp run_at
+    timestamp locked_at
+    text last_error
+    text idempotency_key
+    timestamp created_at
+  }
+  notifications {
+    uuid id PK
+    uuid user_id FK
+    uuid shipment_id FK
+    text kind
+    text channel
+    text title
+    text body
+    text status
+    integer attempts
+    text last_error
+    text idempotency_key
+    timestamp read_at
+  }
+  proof_of_delivery {
+    uuid id PK
+    uuid shipment_id FK
+    text recipient_name
+    text notes
+    double lat
+    double lng
+    timestamp delivered_at
+    text file_key
+    text file_mime
+    text file_sha256
+    integer file_size
+    uuid created_by FK
+  }
+  refresh_tokens {
+    uuid id PK
+    uuid user_id FK
+    text token_hash
+    timestamp expires_at
+    timestamp revoked_at
+    timestamp created_at
+  }
+  route_plans {
+    uuid id PK
+    uuid vehicle_id FK
+    uuid driver_id FK
+    uuid warehouse_id FK
+    text status
+    numeric total_distance_km
+    numeric total_duration_min
+    numeric total_load_kg
+    text algorithm
+    jsonb warnings
+    uuid created_by FK
+    timestamp created_at
+  }
+  route_stops {
+    uuid id PK
+    uuid route_plan_id FK
+    integer seq
+    uuid shipment_id FK
+    double lat
+    double lng
+    timestamp planned_arrival
+  }
+  schema_migrations {
+    text name PK
+    timestamp applied_at
+  }
+  shipment_items {
+    uuid id PK
+    uuid shipment_id FK
+    text description
+    integer quantity
+    numeric weight_kg
+  }
+  shipment_status_history {
+    bigint id PK
+    uuid shipment_id FK
+    text from_status
+    text to_status
+    uuid actor_id FK
+    text reason
+    text event_ref
+    timestamp created_at
+  }
+  shipment_stops {
+    uuid id PK
+    uuid shipment_id FK
+    integer seq
+    text kind
+    text address
+    double lat
+    double lng
+    text status
+    timestamp arrived_at
+  }
+  shipments {
+    uuid id PK
+    text tracking_number
+    uuid customer_id FK
+    uuid origin_warehouse_id FK
+    text status
+    text priority
+    numeric weight_kg
+    text recipient_name
+    text delivery_address
+    double delivery_lat
+    double delivery_lng
+    timestamp window_start
+  }
+  shipping_labels {
+    uuid id PK
+    uuid shipment_id FK
+    text provider
+    text carrier_ref
+    text label_url
+    timestamp created_at
+  }
+  system_flags {
+    text key PK
+    jsonb value
+    timestamp updated_at
+  }
+  users {
+    uuid id PK
+    text email
+    text name
+    text password_hash
+    text role
+    uuid warehouse_id FK
+    boolean active
+    timestamp created_at
+  }
+  vehicle_latest_location {
+    uuid vehicle_id PK
+    double lat
+    double lng
+    double speed_kph
+    timestamp recorded_at
+    bigint gps_event_pk FK
+    timestamp updated_at
+  }
+  vehicle_maintenance {
+    uuid id PK
+    uuid vehicle_id FK
+    text kind
+    text status
+    date scheduled_date
+    timestamp completed_at
+    numeric cost
+    text notes
+    timestamp created_at
+  }
+  vehicles {
+    uuid id PK
+    text plate
+    text type
+    numeric capacity_kg
+    text status
+    uuid warehouse_id FK
+    timestamp created_at
+  }
+  warehouses {
+    uuid id PK
+    text code
+    text name
+    text address
+    double lat
+    double lng
+  }
+  webhook_events {
+    bigint id PK
+    text provider
+    text external_id
+    jsonb payload
+    timestamp received_at
+  }

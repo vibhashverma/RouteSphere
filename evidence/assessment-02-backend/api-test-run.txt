@@ -1,0 +1,174 @@
+
+ RUN  v3.2.7 C:/Users/hp/Desktop/RouteSphere/apps/api
+
+◇ injected env (23) from ..\..\.env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+stdout | tests/incidents.test.ts
+◇ injected env (0) from ..\..\.env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ ✓ tests/incidents.test.ts > INCIDENT 2 — delayed tracking (silent vehicle) is detected and alerted > raises one alert per dispatcher for a stale vehicle, de-duplicated across sweeps 784ms
+ ✓ tests/incidents.test.ts > INCIDENT 2 — delayed tracking (silent vehicle) is detected and alerted > treats a vehicle with NO fix at all as silent, and a fresh fix as healthy 438ms
+ ✓ tests/incidents.test.ts > INCIDENT 2 — delayed tracking (silent vehicle) is detected and alerted > an unreachable tracking service does not crash the sweep or raise false alarms 176ms
+ ✓ tests/incidents.test.ts > INCIDENT 3 — route calculation failure: a HUNG dependency must not hold the request open > plan request fails fast with 503 (bounded by timeout x 1.5), not timeout x attempts 586ms
+ ✓ tests/incidents.test.ts > INCIDENT 3 — route calculation failure: a HUNG dependency must not hold the request open > httpJson honours deadlineMs across retries 759ms
+ ✓ tests/incidents.test.ts > INCIDENT 4 — queue backlog is visible and drains with bounded parallelism, exactly-once sends > reports queue depth and oldest-job age in /metrics, then drains to zero with no duplicate sends 998ms
+ ✓ tests/incidents.test.ts > INCIDENT 4 — queue backlog is visible and drains with bounded parallelism, exactly-once sends > during a provider outage the backlog grows visibly but nothing is lost; recovery drains it 173ms
+ ✓ tests/incidents.test.ts > INCIDENT 5 — notification outage: core flow unaffected, email degraded then recovered > shipment creation + in-app alerts succeed while the email provider is down; failed emails are retried after recovery 250ms
+stdout | tests/security.test.ts
+◇ injected env (0) from ..\..\.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ ✓ tests/security.test.ts > RBAC matrix (server-side) > GET /api/v1/fleet/vehicles -> only dispatcher/fleet 658ms
+ ✓ tests/security.test.ts > RBAC matrix (server-side) > GET /api/v1/fleet/drivers -> only dispatcher/fleet 107ms
+ ✓ tests/security.test.ts > RBAC matrix (server-side) > GET /api/v1/fleet/maintenance -> only dispatcher/fleet 78ms
+ ✓ tests/security.test.ts > RBAC matrix (server-side) > GET /api/v1/analytics/summary -> only dispatcher/fleet/warehouse 430ms
+ ✓ tests/security.test.ts > RBAC matrix (server-side) > GET /api/v1/admin/jobs -> only dispatcher/fleet 96ms
+ ✓ tests/security.test.ts > RBAC matrix (server-side) > GET /api/v1/admin/audit -> only dispatcher/fleet 88ms
+ ✓ tests/security.test.ts > RBAC matrix (server-side) > GET /api/v1/routes/plans -> only dispatcher/fleet 108ms
+ ✓ tests/security.test.ts > RBAC matrix (server-side) > GET /api/v1/tracking/vehicles/latest -> only dispatcher/fleet 106ms
+ ✓ tests/security.test.ts > RBAC matrix (server-side) > GET /api/v1/tracking/report -> only dispatcher/fleet 70ms
+ ✓ tests/security.test.ts > RBAC matrix (server-side) > GET /api/v1/dispatch/board -> only dispatcher 80ms
+ ✓ tests/security.test.ts > RBAC matrix (server-side) > GET /api/v1/routes/mine -> only driver 76ms
+ ✓ tests/security.test.ts > RBAC matrix (server-side) > GET /api/v1/maps/geocode?q=MG%20Road -> only dispatcher/customer/warehouse 81ms
+ ✓ tests/security.test.ts > GPS submission authorization > driver without an active assignment cannot submit GPS 62ms
+ ✓ tests/security.test.ts > GPS submission authorization > non-drivers cannot submit GPS (dispatchers cannot forge driver positions) 54ms
+ ✓ tests/security.test.ts > GPS submission authorization > driver may only submit for the vehicle/shipment they are assigned to; vehicle id comes from the server 395ms
+ ✓ tests/security.test.ts > GPS submission authorization > validates coordinates before reaching the tracking service 97ms
+ ✓ tests/security.test.ts > GPS submission authorization > maps tracking-service rejections to safe 422 and outages to 503 (no internals leaked) 580ms
+ ✓ tests/security.test.ts > location privacy > customer sees only the latest point (no speed), and only while the shipment is live 196ms
+ ✓ tests/security.test.ts > location privacy > another customer cannot see a shipment's location (404) 199ms
+ ✓ tests/security.test.ts > location privacy > raw GPS history is restricted to dispatcher/fleet admin (never customers, drivers, warehouse) 251ms
+ ✓ tests/security.test.ts > location privacy > customer-visible shipment payload hides driver identity 207ms
+ ✓ tests/security.test.ts > location privacy > tracking outage returns 503 with a safe message, not a stack trace 581ms
+ ✓ tests/security.test.ts > input hardening > SQL-injection-style input is treated as data 37ms
+ ✓ tests/security.test.ts > input hardening > rejects oversized JSON bodies 19ms
+ ✓ tests/security.test.ts > input hardening > audit log records status changes with request id 80ms
+stdout | tests/dispatch.test.ts
+◇ injected env (0) from ..\..\.env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+ ✓ tests/dispatch.test.ts > assignment > assigns, moves to assigned, marks driver/vehicle busy; repeat is idempotent 613ms
+ ✓ tests/dispatch.test.ts > assignment > rejects assignment unless ready_for_dispatch 78ms
+ ✓ tests/dispatch.test.ts > assignment > rejects a second, different assignment 159ms
+ ✓ tests/dispatch.test.ts > assignment > rejects expired licence, maintenance vehicle, unknown ids 163ms
+ ✓ tests/dispatch.test.ts > assignment > enforces vehicle capacity 139ms
+ ✓ tests/dispatch.test.ts > assignment > only dispatchers may assign 212ms
+ ✓ tests/dispatch.test.ts > concurrency > two concurrent assignments of ONE shipment: exactly one succeeds 301ms
+ ✓ tests/dispatch.test.ts > concurrency > concurrent assignments cannot overfill a vehicle 455ms
+ ✓ tests/dispatch.test.ts > concurrency > database enforces one active assignment even if application code is bypassed 146ms
+ ✓ tests/dispatch.test.ts > dispatch, unassign and delivery flow > unassign frees the vehicle and returns the shipment to ready_for_dispatch 161ms
+ ✓ tests/dispatch.test.ts > dispatch, unassign and delivery flow > dispatch is idempotent; cannot dispatch unassigned shipments 181ms
+ ✓ tests/dispatch.test.ts > dispatch, unassign and delivery flow > driver sees and progresses only their own assigned shipment 536ms
+ ✓ tests/dispatch.test.ts > proof of delivery > stores proof + delivers atomically, frees resources, is idempotent, and protects the file 362ms
+ ✓ tests/dispatch.test.ts > proof of delivery > rejects wrong content type (magic bytes), oversize, and missing mime 303ms
+ ✓ tests/dispatch.test.ts > proof of delivery > only the assigned driver may submit proof 226ms
+ ✓ tests/dispatch.test.ts > proof of delivery > cannot deliver from a non-deliverable state 130ms
+stdout | tests/worker.integrations.test.ts
+◇ injected env (0) from ..\..\.env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+
+ ✓ tests/worker.integrations.test.ts > notifications & worker (retry-safe, idempotent) > status change writes in-app + email notifications; worker delivers email exactly once 1234ms
+ ✓ tests/worker.integrations.test.ts > notifications & worker (retry-safe, idempotent) > transient provider failures are retried with backoff and then succeed 96ms
+ ✓ tests/worker.integrations.test.ts > notifications & worker (retry-safe, idempotent) > provider outage -> job dead-lettered -> controlled retry after recovery (no duplicate send) 223ms
+ ✓ tests/worker.integrations.test.ts > notifications & worker (retry-safe, idempotent) > jobs orphaned by a crashed worker are recovered; claim is exclusive 113ms
+ ✓ tests/worker.integrations.test.ts > notifications & worker (retry-safe, idempotent) > customers read their own notifications only 205ms
+ ✓ tests/worker.integrations.test.ts > delayed shipment detection > window passed -> delayed once (idempotent across sweeps), customer + dispatchers notified 275ms
+ ✓ tests/worker.integrations.test.ts > delayed shipment detection > ETA later than window end -> delayed; tracking outage does not break the sweep 472ms
+ ✓ tests/worker.integrations.test.ts > integrations (all mocks) > geocoding is deterministic; reports provider as mock; validates input 55ms
+ ✓ tests/worker.integrations.test.ts > integrations (all mocks) > provider rate limit -> 429 with Retry-After; provider outage -> 503 safe message 40ms
+ ✓ tests/worker.integrations.test.ts > integrations (all mocks) > webhook: valid signature accepted, duplicate event ignored 44ms
+ ✓ tests/worker.integrations.test.ts > integrations (all mocks) > webhook: bad signature, tampered body, stale timestamp, missing headers -> 401; bad payload -> 400 50ms
+ ✓ tests/worker.integrations.test.ts > integrations (all mocks) > integration info labels every provider as a mock 15ms
+ ✓ tests/worker.integrations.test.ts > route planning (route service mocked at the HTTP boundary) > plans, persists, and assigns a whole route atomically 275ms
+ ✓ tests/worker.integrations.test.ts > route planning (route service mocked at the HTTP boundary) > route assignment is all-or-nothing when capacity is exceeded 232ms
+ ✓ tests/worker.integrations.test.ts > route planning (route service mocked at the HTTP boundary) > route-service outage -> retried then 503; input rejection -> 422; nothing persisted 267ms
+ ✓ tests/worker.integrations.test.ts > route planning (route service mocked at the HTTP boundary) > rejects shipments that are not ready, unknown shipments, and non-dispatchers 94ms
+stdout | tests/shipments.test.ts
+◇ injected env (0) from ..\..\.env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+ ✓ tests/shipments.test.ts > shipment creation & validation > creates a shipment, derives weight, creates stops, history and notification 387ms
+ ✓ tests/shipments.test.ts > shipment creation & validation > rejects bad latitude 20ms
+ ✓ tests/shipments.test.ts > shipment creation & validation > rejects bad longitude 16ms
+ ✓ tests/shipments.test.ts > shipment creation & validation > rejects window reversed 15ms
+ ✓ tests/shipments.test.ts > shipment creation & validation > rejects no items 14ms
+ ✓ tests/shipments.test.ts > shipment creation & validation > rejects zero quantity 15ms
+ ✓ tests/shipments.test.ts > shipment creation & validation > rejects negative weight 15ms
+ ✓ tests/shipments.test.ts > shipment creation & validation > rejects blank recipient 21ms
+ ✓ tests/shipments.test.ts > shipment creation & validation > rejects bad priority 21ms
+ ✓ tests/shipments.test.ts > shipment creation & validation > rejects zero total weight and unknown warehouse/customer with 422 48ms
+ ✓ tests/shipments.test.ts > shipment creation & validation > customer-created shipments are forced to the caller (cannot create for someone else) 54ms
+ ✓ tests/shipments.test.ts > shipment creation & validation > Idempotency-Key replays the same response and creates one row 63ms
+ ✓ tests/shipments.test.ts > shipment creation & validation > warehouse operators and drivers cannot create shipments 60ms
+ ✓ tests/shipments.test.ts > listing, filtering, pagination, visibility > paginates and filters 63ms
+ ✓ tests/shipments.test.ts > listing, filtering, pagination, visibility > search by tracking number 55ms
+ ✓ tests/shipments.test.ts > listing, filtering, pagination, visibility > customers only see their own shipments, in lists and by id (404, not 403) 249ms
+ ✓ tests/shipments.test.ts > listing, filtering, pagination, visibility > tracking-number lookup respects ownership 123ms
+ ✓ tests/shipments.test.ts > listing, filtering, pagination, visibility > warehouse operators are scoped to their own warehouse 25ms
+ ✓ tests/shipments.test.ts > listing, filtering, pagination, visibility > fleet admin has no shipment access 29ms
+ ✓ tests/shipments.test.ts > listing, filtering, pagination, visibility > malformed ids give 400, unknown ids 404 19ms
+ ✓ tests/shipments.test.ts > lifecycle rules > records history with actor and timestamps; customers do not see internal actors 87ms
+ ✓ tests/shipments.test.ts > lifecycle rules > rejects illegal transitions with 409 and the allowed set 44ms
+ ✓ tests/shipments.test.ts > lifecycle rules > enforces who may perform a transition (role matrix) 69ms
+ ✓ tests/shipments.test.ts > lifecycle rules > same eventRef applied twice is a no-op (idempotent) 69ms
+ ✓ tests/shipments.test.ts > lifecycle rules > concurrent conflicting transitions: exactly one wins, the other gets 409 118ms
+ ✓ tests/shipments.test.ts > lifecycle rules > 'delivered' cannot be set without proof of delivery 48ms
+ ✓ tests/shipments.test.ts > lifecycle rules > edit is only allowed before assignment and honours optimistic versioning 118ms
+ ✓ tests/shipments.test.ts > lifecycle rules > label creation is idempotent and clearly marked as a mock 65ms
+stdout | tests/fleet.test.ts
+◇ injected env (0) from ..\..\.env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+ ✓ tests/fleet.test.ts > vehicles > fleet admin creates; dispatcher can read but not write 665ms
+ ✓ tests/fleet.test.ts > vehicles > rejects invalid vehicle {"capacityKg":-5} 25ms
+ ✓ tests/fleet.test.ts > vehicles > rejects invalid vehicle {"capacityKg":0} 16ms
+ ✓ tests/fleet.test.ts > vehicles > rejects invalid vehicle {"type":"spaceship"} 19ms
+ ✓ tests/fleet.test.ts > vehicles > rejects invalid vehicle {"plate":"a"} 17ms
+ ✓ tests/fleet.test.ts > vehicles > lists with pagination, status filter, and computed load 20ms
+ ✓ tests/fleet.test.ts > maintenance > cannot start maintenance while the vehicle has active assignments 226ms
+ ✓ tests/fleet.test.ts > maintenance > maintenance lifecycle blocks assignment and then restores availability 180ms
+ ✓ tests/fleet.test.ts > maintenance > validates maintenance input and flags overdue items 52ms
+ ✓ tests/fleet.test.ts > drivers > fleet admin creates a driver (user + profile in one transaction); duplicates rejected 67ms
+ ✓ tests/fleet.test.ts > drivers > driver can read own profile only; dispatcher can list 67ms
+ ✓ tests/fleet.test.ts > drivers > on-duty drivers cannot be set off duty 140ms
+stdout | tests/contract.test.ts
+◇ injected env (0) from ..\..\.env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+
+ ✓ tests/contract.test.ts > API documentation matches the implementation (Assessment 13) > every implemented route is documented 6ms
+ ✓ tests/contract.test.ts > API documentation matches the implementation (Assessment 13) > every documented operation exists in the code 2ms
+ ✓ tests/contract.test.ts > API documentation matches the implementation (Assessment 13) > documented operations really answer (no 404 "No route") and enforce auth 702ms
+ ✓ tests/contract.test.ts > API documentation matches the implementation (Assessment 13) > every error response in the spec uses the documented envelope 1ms
+ ✓ tests/contract.test.ts > API documentation matches the implementation (Assessment 13) > serves the spec and Swagger UI 72ms
+ ✓ tests/contract.test.ts > API documentation matches the implementation (Assessment 13) > transitions endpoint documents the real state machine 2ms
+stdout | tests/auth.test.ts
+◇ injected env (0) from ..\..\.env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+
+ ✓ tests/auth.test.ts > authentication > logs in and returns tokens without password hash 281ms
+ ✓ tests/auth.test.ts > authentication > rejects wrong password and unknown user with the same generic error 44ms
+ ✓ tests/auth.test.ts > authentication > validates input (400 with field details) 16ms
+ ✓ tests/auth.test.ts > authentication > rate-limits repeated failures 165ms
+ ✓ tests/auth.test.ts > authentication > rotates refresh tokens and detects reuse (revokes the family) 85ms
+ ✓ tests/auth.test.ts > authentication > logout revokes the refresh token 51ms
+ ✓ tests/auth.test.ts > authentication > requires a valid bearer token 20ms
+ ✓ tests/auth.test.ts > authentication > returns request ids and a consistent error envelope 12ms
+ ✓ tests/auth.test.ts > authentication > never leaks stack traces on malformed JSON or unknown routes 35ms
+ ✓ tests/auth.test.ts > health > liveness, readiness and metrics 49ms
+ ✓ tests/stateMachine.test.ts > shipment state machine > terminal states have no exits 5ms
+ ✓ tests/stateMachine.test.ts > shipment state machine > happy path is legal end to end 1ms
+ ✓ tests/stateMachine.test.ts > shipment state machine > created -> delivered is illegal 0ms
+ ✓ tests/stateMachine.test.ts > shipment state machine > delivered -> created is illegal 0ms
+ ✓ tests/stateMachine.test.ts > shipment state machine > cancelled -> processing is illegal 0ms
+ ✓ tests/stateMachine.test.ts > shipment state machine > in_transit -> created is illegal 0ms
+ ✓ tests/stateMachine.test.ts > shipment state machine > assigned -> in_transit is illegal 0ms
+ ✓ tests/stateMachine.test.ts > shipment state machine > ready_for_dispatch -> dispatched is illegal 0ms
+ ✓ tests/stateMachine.test.ts > shipment state machine > every transition references known statuses and at least one role 4ms
+ ✓ tests/stateMachine.test.ts > shipment state machine > customers can never trigger a transition 6ms
+
+ Test Files  9 passed (9)
+      Tests  131 passed (131)
+   Start at  20:44:12
+   Duration  54.92s (transform 945ms, setup 0ms, collect 22.82s, tests 21.80s, environment 5ms, prepare 3.07s)
+

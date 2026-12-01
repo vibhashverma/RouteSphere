@@ -1,0 +1,2 @@
+backup OK: C:\Users\hp\Desktop\RouteSphere\backups\routesphere-20261129-151110.dump (151 KB) sha256=8182D57A8F881114
+C:\Users\hp\Desktop\RouteSphere\backups\routesphere-20261129-151110.dump

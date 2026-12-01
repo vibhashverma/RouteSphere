@@ -1,0 +1,34 @@
+
+ RUN  v3.2.7 C:/Users/hp/Desktop/RouteSphere/apps/web
+
+ ✓ tests/web.test.tsx > validation schemas (UX layer; server re-validates) > login: requires valid email and password 14ms
+ ✓ tests/web.test.tsx > validation schemas (UX layer; server re-validates) > shipment: accepts a good payload and coerces numbers 9ms
+ ✓ tests/web.test.tsx > validation schemas (UX layer; server re-validates) > shipment rejects bad deliveryLat=91 2ms
+ ✓ tests/web.test.tsx > validation schemas (UX layer; server re-validates) > shipment rejects bad deliveryLng=-181 1ms
+ ✓ tests/web.test.tsx > validation schemas (UX layer; server re-validates) > shipment rejects bad itemWeightKg=0 1ms
+ ✓ tests/web.test.tsx > validation schemas (UX layer; server re-validates) > shipment rejects bad itemQuantity=0 1ms
+ ✓ tests/web.test.tsx > validation schemas (UX layer; server re-validates) > shipment rejects bad itemQuantity=1.5 1ms
+ ✓ tests/web.test.tsx > validation schemas (UX layer; server re-validates) > shipment rejects bad recipientName=  1ms
+ ✓ tests/web.test.tsx > validation schemas (UX layer; server re-validates) > shipment rejects bad deliveryLat=abc 2ms
+ ✓ tests/web.test.tsx > validation schemas (UX layer; server re-validates) > shipment: window end must be after start 2ms
+ ✓ tests/web.test.tsx > validation schemas (UX layer; server re-validates) > vehicle: capacity must be positive 2ms
+ ✓ tests/web.test.tsx > API client > attaches the bearer token and unwraps the envelope 16ms
+ ✓ tests/web.test.tsx > API client > refreshes once on 401 then retries the request 5ms
+ ✓ tests/web.test.tsx > API client > maps API errors to safe, user-facing messages with field details 2ms
+ ✓ tests/web.test.tsx > API client > network failures become a friendly error (failure path) 5ms
+ ✓ tests/web.test.tsx > role navigation > customers and drivers never get fleet/dispatch links; only dispatchers get dispatch 5ms
+ ✓ tests/web.test.tsx > UI components > StatusBadge shows a human label 68ms
+ ✓ tests/web.test.tsx > UI components > Field links error text to the input for screen readers 133ms
+ ✓ tests/web.test.tsx > UI components > ErrorBox exposes role=alert and offers retry 87ms
+ ✓ tests/web.test.tsx > UI components > Empty state renders its message 6ms
+ ✓ tests/web.test.tsx > UI components > Modal is a labelled dialog and closes with Escape (keyboard access) 75ms
+ ✓ tests/web.test.tsx > Login page > shows visible validation errors and does not call the API when invalid 204ms
+ ✓ tests/web.test.tsx > Login page > signs in and routes to the role home 426ms
+ ✓ tests/web.test.tsx > Login page > shows a safe message on bad credentials (authorization/failure path) 355ms
+ ✓ tests/web.test.tsx > Login page > demo-account buttons prefill the form 97ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  20:45:41
+   Duration  8.48s (transform 339ms, setup 1.06s, collect 1.29s, tests 1.52s, environment 3.12s, prepare 379ms)
+

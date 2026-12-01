@@ -1,0 +1,136 @@
+# CI: lint, typecheck, unit/API/integration tests (real PostgreSQL), build, E2E.
+# STATUS: written and YAML-validated locally; NOT yet executed on GitHub (no remote repository was available).
+name: ci
+on:
+  push: { branches: [main, develop] }
+  pull_request: { branches: [main] }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+permissions: { contents: read }
+
+env:
+  NODE_ENV: test
+  TEST_DATABASE_URL: postgres://routesphere:ci@localhost:5432/routesphere_test
+  DATABASE_URL: postgres://routesphere:ci@localhost:5432/routesphere_test
+  INTERNAL_SERVICE_KEY: ci-internal-key
+  JWT_ACCESS_SECRET: ci-access-secret-ci-access-secret-0000
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx eslint .
+      - uses: astral-sh/ruff-action@v3
+        with: { args: "check apps" }
+
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: routesphere, POSTGRES_PASSWORD: ci, POSTGRES_DB: routesphere_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U routesphere" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck -w apps/api
+      - run: npx vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=api-junit.xml
+        working-directory: apps/api
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-test-results
+          path: |
+            apps/api/api-junit.xml
+            apps/api/coverage
+
+  python:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { service: [route-service, tracking-service] } }
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: routesphere, POSTGRES_PASSWORD: ci, POSTGRES_DB: routesphere_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U routesphere" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: "apps/${{ matrix.service }}/requirements.txt" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Apply migrations (tracking tests need the schema)
+        run: npm run migrate -w apps/api
+      - run: pip install -r apps/${{ matrix.service }}/requirements.txt pytest-cov
+      - name: pytest
+        working-directory: apps/${{ matrix.service }}
+        env: { TEST_DATABASE_URL: "postgresql://routesphere:ci@localhost:5432/routesphere_test" }
+        run: python -m pytest -q --junitxml=junit.xml --cov=app --cov-report=term-missing
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.service }}-test-results", path: "apps/${{ matrix.service }}/junit.xml" }
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck -w apps/web
+      - run: npm test -w apps/web
+      - run: npm run build -w apps/web
+        env: { NEXT_PUBLIC_API_URL: "http://localhost:4000" }
+
+  e2e:
+    needs: [api, python, web]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: routesphere, POSTGRES_PASSWORD: ci, POSTGRES_DB: routesphere }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U routesphere" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      NODE_ENV: development
+      DATABASE_URL: postgres://routesphere:ci@localhost:5432/routesphere
+      SERVICE_AREA: "6.0,68.0,36.0,98.0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: pip install -r apps/tracking-service/requirements.txt -r apps/route-service/requirements.txt
+      - run: npm run migrate -w apps/api && npm run seed -w apps/api
+      - name: Start services
+        run: |
+          (cd apps/tracking-service && nohup python -m uvicorn app.main:app --port 8001 > ../../tracking.log 2>&1 &)
+          (cd apps/route-service && nohup python -m uvicorn app.main:app --port 8002 > ../../route.log 2>&1 &)
+          (cd apps/api && nohup npm start > ../../api.log 2>&1 &)
+          (cd apps/worker && nohup npm start > ../../worker.log 2>&1 &)
+          NEXT_PUBLIC_API_URL=http://localhost:4000 npm run build -w apps/web
+          (cd apps/web && nohup npm start > ../../web.log 2>&1 &)
+          npx --yes wait-on -t 120000 http://localhost:4000/ready http://localhost:8001/ready http://localhost:8002/ready http://localhost:3000/login
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: npx playwright test
+        working-directory: apps/web
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-results
+          path: |
+            apps/web/test-results
+            evidence/

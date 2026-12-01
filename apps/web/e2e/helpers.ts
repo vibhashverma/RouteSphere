@@ -59,6 +59,7 @@ export const alertOf = (p: Page) => p.locator('[role=alert]:not(#__next-route-an
 
 /** Select the <option> whose text contains `text` (labels include live counts, so exact labels are brittle). */
 export async function pick(select: Locator, text: string | RegExp) {
+  await expect(select.locator('option')).not.toHaveCount(1, { timeout: 15_000 }); // options load asynchronously
   const opts = await select.locator('option').evaluateAll((os) => os.map((o) => ({ v: (o as HTMLOptionElement).value, t: o.textContent ?? '' })));
   const hit = opts.find((o) => (typeof text === 'string' ? o.t.includes(text) : text.test(o.t)));
   if (!hit) throw new Error(`no option matching ${text} in ${JSON.stringify(opts.map((o) => o.t))}`);

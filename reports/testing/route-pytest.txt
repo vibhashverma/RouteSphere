@@ -1,0 +1,31 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hp\Desktop\RouteSphere\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\hp\Desktop\RouteSphere\apps\route-service
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 16 items
+
+tests/test_optimizer.py::test_haversine_known_distance PASSED            [  6%]
+tests/test_optimizer.py::test_sequences_all_feasible_stops PASSED        [ 12%]
+tests/test_optimizer.py::test_two_opt_never_worse_than_construction_and_fixes_crossing PASSED [ 18%]
+tests/test_optimizer.py::test_capacity_respected_and_reported PASSED     [ 25%]
+tests/test_optimizer.py::test_time_window_respected_with_waiting PASSED  [ 31%]
+tests/test_optimizer.py::test_unreachable_window_is_unserved_not_violated PASSED [ 37%]
+tests/test_optimizer.py::test_urgent_deadline_visited_before_closer_stop PASSED [ 43%]
+tests/test_optimizer.py::test_api_success_and_request_id PASSED          [ 50%]
+tests/test_optimizer.py::test_api_requires_internal_key PASSED           [ 56%]
+tests/test_optimizer.py::test_api_rejects_invalid_input[bad0] PASSED     [ 62%]
+tests/test_optimizer.py::test_api_rejects_invalid_input[bad1] PASSED     [ 68%]
+tests/test_optimizer.py::test_api_rejects_invalid_input[bad2] PASSED     [ 75%]
+tests/test_optimizer.py::test_api_rejects_invalid_input[bad3] PASSED     [ 81%]
+tests/test_optimizer.py::test_api_rejects_invalid_input[bad4] PASSED     [ 87%]
+tests/test_optimizer.py::test_api_rejects_invalid_input[bad5] PASSED     [ 93%]
+tests/test_optimizer.py::test_benchmark_200_stops_under_budget PASSED    [100%]
+
+============================== warnings summary ===============================
+..\..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\hp\Desktop\RouteSphere\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 16 passed, 1 warning in 4.90s ========================

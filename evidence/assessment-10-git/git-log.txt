@@ -1,0 +1,17 @@
+*   443053c Merge docs/api-docker-lint
+|\  
+| * 48e13fa docs/chore: OpenAPI + Postman + contract test, Docker/Caddy/Prometheus files, ESLint + Ruff
+|/  
+*   66ec0cf Merge fix/incident-hardening
+|\  
+| * e316d36 fix: harden after 5 incident drills (service-area check, silent-vehicle alerts, bounded dependency waits, backlog metrics)
+|/  
+*   f9da81a Merge test/e2e-playwright
+|\  
+| * 356575a test(e2e): Playwright suite (15 tests) with real screenshot evidence
+|/  
+*   00abe7c Merge feat/web-frontend: web UI, simulator, scripts
+|\  
+| * f529a3f feat(web): Next.js frontend for all five roles, GPS simulator, run scripts
+|/  
+* 27fc87e feat: API, schema, tracking & route services with tests

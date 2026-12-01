@@ -1,0 +1,43 @@
+GPS simulator: 1 drivers, interval 700ms, speed x3, CHAOS ON
+[driver1@routesphere.test] driver1-1795965508997-0 -> 202 accepted
+[driver1@routesphere.test] driver1-1795965509756-1 -> 202 accepted
+[driver1@routesphere.test] driver1-1795965510512-2 -> 202 accepted
+[driver1@routesphere.test] driver1-1795965511266-3 -> 202 accepted
+[driver1@routesphere.test] driver1-1795965512036-4 -> 202 accepted
+[driver1@routesphere.test] CHAOS: holding driver1-1795965512797-5 back (will arrive out of order)
+[driver1@routesphere.test] driver1-1795965513513-6 -> 202 accepted
+[driver1@routesphere.test] CHAOS late driver1-1795965512797-5 -> 202 accepted (late, projection kept)
+[driver1@routesphere.test] driver1-1795965514297-7 -> 202 accepted
+[driver1@routesphere.test] driver1-1795965515038-8 -> 202 accepted
+[driver1@routesphere.test] driver1-1795965515800-9 -> 202 accepted
+[driver1@routesphere.test] CHAOS: holding driver1-1795965516549-10 back (will arrive out of order)
+[driver1@routesphere.test] driver1-1795965517268-11 -> 202 accepted
+[driver1@routesphere.test] CHAOS duplicate driver1-1795965517268-11 -> 200 duplicate
+[driver1@routesphere.test] CHAOS late driver1-1795965516549-10 -> 202 accepted (late, projection kept)
+[driver1@routesphere.test] driver1-1795965518080-12 -> 202 accepted
+[driver1@routesphere.test] driver1-1795965518832-13 -> 202 accepted
+[driver1@routesphere.test] CHAOS duplicate driver1-1795965518832-13 -> 200 duplicate
+[driver1@routesphere.test] driver1-1795965519602-14 -> 202 accepted
+[driver1@routesphere.test] CHAOS: holding driver1-1795965520352-15 back (will arrive out of order)
+[driver1@routesphere.test] driver1-1795965521065-16 -> 202 accepted
+[driver1@routesphere.test] CHAOS late driver1-1795965520352-15 -> 202 accepted (late, projection kept)
+[driver1@routesphere.test] driver1-1795965521843-17 -> 202 accepted
+[driver1@routesphere.test] CHAOS duplicate driver1-1795965521843-17 -> 200 duplicate
+[driver1@routesphere.test] CHAOS: holding driver1-1795965522632-18 back (will arrive out of order)
+[driver1@routesphere.test] driver1-1795965523347-19 -> 202 accepted
+[driver1@routesphere.test] CHAOS late driver1-1795965522632-18 -> 202 accepted (late, projection kept)
+[driver1@routesphere.test] driver1-1795965524112-20 -> 202 accepted
+[driver1@routesphere.test] CHAOS duplicate driver1-1795965524112-20 -> 200 duplicate
+[driver1@routesphere.test] driver1-1795965524877-21 -> 202 accepted
+[driver1@routesphere.test] driver1-1795965525615-22 -> 202 accepted
+[driver1@routesphere.test] CHAOS: holding driver1-1795965526362-23 back (will arrive out of order)
+[driver1@routesphere.test] driver1-1795965527087-24 -> 202 accepted
+[driver1@routesphere.test] CHAOS late driver1-1795965526362-23 -> 202 accepted (late, projection kept)
+[driver1@routesphere.test] driver1-1795965527866-25 -> 202 accepted
+[driver1@routesphere.test] driver1-1795965528610-26 -> 202 accepted
+[driver1@routesphere.test] driver1-1795965529356-27 -> 202 accepted
+[driver1@routesphere.test] driver1-1795965530099-28 -> 202 accepted
+[driver1@routesphere.test] CHAOS duplicate driver1-1795965530099-28 -> 200 duplicate
+[driver1@routesphere.test] driver1-1795965530854-29 -> 202 accepted
+[driver1@routesphere.test] CHAOS: holding driver1-1795965531607-30 back (will arrive out of order)
+[driver1@routesphere.test] fetch failed
